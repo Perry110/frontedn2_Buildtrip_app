@@ -1,0 +1,29 @@
+---
+description: Enforce bulletproof-react style frontend structure
+globs: bulletproof-react/apps/react-vite/src/**/*.{ts,tsx}
+alwaysApply: false
+---
+
+# Bulletproof React Structure Guard
+
+- Keep route-level pages in `src/app/routes/**`; do not create `src/pages/**`.
+- Keep app bootstrap and routing in `src/app/**` (`router`, route tree, app providers).
+- Keep domain code in `src/features/<feature>/**` with this split:
+  - `api/*` for network/query/mutation functions
+  - `components/*` for feature UI
+  - optional `types/*`, `hooks/*`, `utils/*` scoped to that feature
+- Keep reusable cross-feature UI in `src/components/**` (layouts, ui, shared widgets).
+- Keep cross-cutting infra in `src/lib/**` (auth, api-client, authorization, react-query).
+- Keep global config/constants in `src/config/**`; keep generic helpers in `src/utils/**`.
+
+## Import and dependency boundaries
+
+- Route files in `src/app/routes/**` should compose from `@/features/**` and `@/components/**`.
+- Feature modules must not import from `src/app/**`.
+- Prefer absolute alias imports (`@/...`) over long relative paths.
+
+## Implementation rules
+
+- New page/screen: add a route file under `src/app/routes/**`, then compose feature components.
+- New business logic: place in a feature first; only promote to `src/components/**` if reused by multiple features.
+- Avoid dumping mixed concerns into one folder (for example API calls inside route files).

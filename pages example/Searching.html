@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AETHER | PARIS NOCTURNE Planner</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-primary": "#c8c6c5",
+                      "on-secondary-container": "#5f6161",
+                      "on-primary-fixed": "#1c1b1b",
+                      "on-primary": "#ffffff",
+                      "surface-container": "#efeded",
+                      "secondary": "#5d5f5f",
+                      "primary-container": "#1c1b1b",
+                      "primary": "#000000",
+                      "on-surface": "#1b1c1c",
+                      "error": "#ba1a1a",
+                      "secondary-container": "#dcdddd",
+                      "on-secondary-fixed": "#1a1c1c",
+                      "secondary-fixed-dim": "#c6c6c7",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed-variant": "#454747",
+                      "on-primary-container": "#858383",
+                      "surface-dim": "#dbdad9",
+                      "tertiary-container": "#1a1c1c",
+                      "background": "#fbf9f9",
+                      "on-secondary-fixed-variant": "#454747",
+                      "surface-bright": "#fbf9f9",
+                      "surface": "#fbf9f9",
+                      "on-error": "#ffffff",
+                      "outline-variant": "#c4c7c7",
+                      "on-tertiary": "#ffffff",
+                      "on-secondary": "#ffffff",
+                      "outline": "#747878",
+                      "secondary-fixed": "#e2e2e2",
+                      "on-primary-fixed-variant": "#474646",
+                      "surface-variant": "#e3e2e2",
+                      "primary-fixed": "#e5e2e1",
+                      "on-background": "#1b1c1c",
+                      "inverse-on-surface": "#f2f0f0",
+                      "inverse-surface": "#303031",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-tint": "#5f5e5e",
+                      "tertiary-fixed-dim": "#c6c6c7",
+                      "tertiary-fixed": "#e2e2e2",
+                      "tertiary": "#000000",
+                      "on-error-container": "#93000a",
+                      "primary-fixed-dim": "#c8c6c5",
+                      "surface-container-highest": "#e3e2e2",
+                      "on-tertiary-fixed": "#1a1c1c",
+                      "on-surface-variant": "#444748",
+                      "surface-container-low": "#f5f3f3",
+                      "surface-container-high": "#e9e8e7",
+                      "on-tertiary-container": "#838484"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "unit": "8px",
+                      "margin-edge": "40px",
+                      "container-max": "1280px",
+                      "stack-lg": "64px",
+                      "gutter": "24px",
+                      "stack-sm": "16px",
+                      "stack-md": "32px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "display-xl": ["Plus Jakarta Sans"],
+                      "body-lg": ["Plus Jakarta Sans"],
+                      "body-md": ["Plus Jakarta Sans"],
+                      "headline-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "display-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                      "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 60%);
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Sidebar Transitions */
+        #add-place-sidebar {
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(100%);
+        }
+        #add-place-sidebar.open {
+            transform: translateX(0);
+        }
+        
+        /* Layout shift when sidebar opens */
+        .layout-wrapper {
+            transition: padding-right 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .layout-wrapper.sidebar-open {
+            padding-right: 450px;
+        }
+    
+        .sidebar-open .lg\:col-span-5 {
+            display: none;
+        }
+        .sidebar-open .lg\:col-span-7 {
+            grid-column: span 12 / span 12;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased overflow-x-hidden">
+<div class="layout-wrapper" id="main-layout-wrapper">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-outline-variant shadow-sm flex justify-between items-center px-8 py-4">
+<div class="text-2xl font-black tracking-tighter text-primary">AETHER</div>
+<div class="hidden md:flex items-center gap-8 font-label-caps text-sm tracking-wide uppercase">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Homepage</a>
+<a class="text-primary border-b-2 border-primary pb-1" href="#">My Trips</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Chatbot</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#">Social Journey</a>
+</div>
+<div class="flex items-center gap-4 text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-70">notifications</span>
+<span class="material-symbols-outlined cursor-pointer hover:opacity-70">account_circle</span>
+</div>
+</nav>
+<!-- Sidebar (Non-modal, Persistent on Right) -->
+<aside class="fixed top-0 right-0 h-full w-[450px] bg-white z-40 border-l border-outline-variant flex flex-col" id="add-place-sidebar">
+<div class="pt-20 p-8 border-b border-outline-variant flex justify-between items-center bg-white">
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Discover Paris</h2>
+<button class="material-symbols-outlined hover:bg-surface-container rounded-full p-2" onclick="toggleSidebar()">close</button>
+</div>
+<div class="p-8 space-y-8 flex-grow overflow-y-auto hide-scrollbar">
+<!-- Search Bar -->
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-primary">search</span>
+<input class="w-full pl-12 pr-4 py-4 bg-surface-container-low border border-outline-variant focus:border-primary focus:ring-0 rounded-none font-body-md placeholder:text-on-surface-variant/60 rounded-3xl" placeholder="Search by name or neighborhood..." type="text"/>
+</div>
+<!-- Filter Chips -->
+<div class="flex flex-wrap gap-2">
+<button class="px-5 py-2 bg-primary text-on-primary font-label-caps text-[11px] tracking-[0.1em] uppercase rounded-full">All</button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-[11px] tracking-[0.1em] uppercase transition-all rounded-full">Hotels</button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-[11px] tracking-[0.1em] uppercase transition-all rounded-full">Dining</button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-[11px] tracking-[0.1em] uppercase transition-all rounded-full">Art &amp; History</button>
+<button class="px-5 py-2 border border-outline-variant text-on-surface-variant hover:border-primary hover:text-primary font-label-caps text-[11px] tracking-[0.1em] uppercase transition-all rounded-full">Cocktails</button>
+</div>
+<!-- Premium Recommendation List -->
+<div class="space-y-6">
+<h3 class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-[0.15em] border-b border-outline-variant pb-2">Selected for your itinerary</h3>
+<!-- Premium Card 1 -->
+<div class="group relative bg-white border border-outline-variant overflow-hidden hover:border-primary transition-all duration-300 rounded-3xl">
+<div class="flex">
+<div class="w-1/3 overflow-hidden">
+<img alt="Palais-Royal" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3cMqoncAyI_W67M7taj9UVyv1ElCou6kAwaDFZbbmIYRhgV-14gco9gUb1qIP24WarY6T1IllesDxQ1Cqg8v5lO7ny-iNxpSThxdERkaNZmNXEvUcLK2P6yrBrrXP9YosztLbgdTQAHY4hKt-LH0dX6f3_NKX1wZfVNwp_nOi1I5TZhd50CQ3ukQQVoDX5lAzruI_Uixz72e1Oir84mvmnB0zYEkMAyYyz_WLNz95ut07BQwFsBfB36jcs3aGt7ROhsOlCoR6XgY"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h4 class="font-headline-md text-base text-primary uppercase tracking-tight mb-1">Palais-Royal Columns</h4>
+<div class="flex items-center gap-2 mb-3">
+<span class="flex items-center text-[10px] text-primary">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span>
+<span class="font-bold ml-1">4.8</span>
+</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">• 1st Arr.</span>
+</div>
+</div>
+<div class="flex gap-2 w-full mt-auto">
+<button class="flex-1 py-2 border border-outline-variant hover:border-primary text-primary font-label-caps text-[10px] tracking-widest uppercase transition-colors rounded-2xl whitespace-nowrap">
+        View Details
+    </button>
+<button class="flex-1 py-2 bg-primary text-on-primary font-label-caps text-[10px] tracking-widest uppercase hover:bg-zinc-800 transition-colors flex items-center justify-center gap-1 rounded-2xl whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">add</span>
+        Add
+    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Premium Card 2 -->
+<div class="group relative bg-white border border-outline-variant overflow-hidden hover:border-primary transition-all duration-300 rounded-3xl">
+<div class="flex">
+<div class="w-1/3 overflow-hidden">
+<img alt="Café de Flore" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDyR8mJeV7lihLI4faUapBVkbC5eRh5rTnVkeyDJbe_TARxzbXrPx9l-EkgDdPgoH7XtKN1HaIF-qddVQrh96FOsABXR34k76ChAIY0C2OJqK7D0XS5ZFdEaVZys0QQQahKK3pnhg98qeLp0GXH8GmwIXUFLsQIYm19oVt_GtfXUaZ5tfHHP0dyBY6cflOgJcHG7HHdTOKPWQ9i3c8uYxcMsZf28EYUQ-tm2wMHxyKQJWVYO-wvEU9HoKWuG5zBoC8y-9voURUbXF4"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h4 class="font-headline-md text-base text-primary uppercase tracking-tight mb-1">Café de Flore</h4>
+<div class="flex items-center gap-2 mb-3">
+<span class="flex items-center text-[10px] text-primary">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span>
+<span class="font-bold ml-1">4.6</span>
+</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">• Saint-Germain</span>
+</div>
+</div>
+<div class="flex gap-2 w-full mt-auto">
+<button class="flex-1 py-2 border border-outline-variant hover:border-primary text-primary font-label-caps text-[10px] tracking-widest uppercase transition-colors rounded-2xl whitespace-nowrap">
+        View Details
+    </button>
+<button class="flex-1 py-2 bg-primary text-on-primary font-label-caps text-[10px] tracking-widest uppercase hover:bg-zinc-800 transition-colors flex items-center justify-center gap-1 rounded-2xl whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">add</span>
+        Add
+    </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Premium Card 3 -->
+<div class="group relative bg-white border border-outline-variant overflow-hidden hover:border-primary transition-all duration-300 rounded-3xl">
+<div class="flex">
+<div class="w-1/3 overflow-hidden">
+<img alt="Jardin des Tuileries" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGWxpEoAbGNvkuZYaNebJi9H9ampURF8CsOAykkaZrX-pyPdiMqi41RfvPuKsH4kfFHcNbPiOwyZN-neha5uSHRqdNR777m_qoSPAQEQYQw3ba6j_lwB61pHH48Q2YI3LY0b8H2H0vY47_hU4115w9uyvXSjPQerEKzvvue7A5c2D4d2dDmGdTwKJHQRFC8F_dJUchQ1zn2GNADTm0QCPNdEiVV0ZAbLKE0FDm5YKQD8WGRRW0OTJA1gFgCLfWm_0yvYjCYTwgy9c"/>
+</div>
+<div class="w-2/3 p-4 flex flex-col justify-between">
+<div>
+<h4 class="font-headline-md text-base text-primary uppercase tracking-tight mb-1">Jardin des Tuileries</h4>
+<div class="flex items-center gap-2 mb-3">
+<span class="flex items-center text-[10px] text-primary">
+<span class="material-symbols-outlined text-[14px] fill-1">star</span>
+<span class="font-bold ml-1">4.9</span>
+</span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest">• 1st Arr.</span>
+</div>
+</div>
+<div class="flex gap-2 w-full mt-auto">
+<button class="flex-1 py-2 border border-outline-variant hover:border-primary text-primary font-label-caps text-[10px] tracking-widest uppercase transition-colors rounded-2xl whitespace-nowrap">
+        View Details
+    </button>
+<button class="flex-1 py-2 bg-primary text-on-primary font-label-caps text-[10px] tracking-widest uppercase hover:bg-zinc-800 transition-colors flex items-center justify-center gap-1 rounded-2xl whitespace-nowrap">
+<span class="material-symbols-outlined text-sm">add</span>
+        Add
+    </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="p-8 border-t border-outline-variant bg-surface-container-lowest">
+<button class="w-full bg-primary text-on-primary py-4 font-label-caps tracking-widest uppercase hover:bg-zinc-800 transition-colors rounded-full" onclick="toggleSidebar()">
+                Finish Selection
+            </button>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="pt-[64px]">
+<!-- Hero Section -->
+<header class="relative h-[614px] w-full overflow-hidden">
+<img alt="Paris at Night" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeS1Tmk_6RFP-QWzXXvVw45mjDDHFsvoW-axlQoAnhY6q2KOtXub-lx9Dz9LdBwCLk4LmrPLu1kK62GhkLKE2oH_yp4U_nPy1Xr6-L96niBc6mTJNtUCFveY_9LR-T94av78BP1TZba0Jt5YohKRfK_I7fHw8_rKF7AT3bnrROe9SpmHVs46VV7p1kuqsOVlnY6NXOOfe1MR5hyQf4GYNDL7QNTUVoHMvFZxWDz1gWfpnlhyCn7BKv3GbJbDIox3hfWRLaOqCpwck"/>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end px-margin-edge pb-stack-lg">
+<nav class="mb-4">
+<a class="flex items-center gap-2 text-white/80 hover:text-white transition-colors group" href="#">
+<span class="material-symbols-outlined text-sm">arrow_back</span>
+<span class="font-label-caps text-label-caps uppercase">Back to My Trips</span>
+</a>
+</nav>
+<h1 class="font-display-xl text-display-xl text-white uppercase tracking-tighter">Paris Nocturne</h1>
+<p class="font-headline-md text-headline-md text-white/90">OCT 14 — OCT 21, 2024</p>
+</div>
+</header>
+<!-- Planner Grid -->
+<section class="max-w-container-max mx-auto px-margin-edge py-stack-lg">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Left Column: Itinerary -->
+<div class="lg:col-span-7">
+<div class="flex items-center justify-between mb-stack-md">
+<h2 class="font-headline-lg text-headline-lg text-primary uppercase">Itinerary</h2>
+<div class="flex gap-4">
+<button class="flex items-center gap-2 px-6 py-2 border border-outline text-primary font-label-caps text-label-caps hover:bg-surface-variant transition-colors rounded-none" onclick="toggleSidebar()">
+<span class="material-symbols-outlined text-base">add</span>
+                                ADD PLACE
+                            </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-on-primary font-label-caps text-label-caps hover:bg-primary/90 transition-colors rounded-none">
+<span class="material-symbols-outlined text-base">calendar_add_on</span>
+                                ADD DAY
+                            </button>
+</div>
+</div>
+<!-- Timeline -->
+<div class="space-y-stack-lg relative before:absolute before:left-[11px] before:top-4 before:bottom-0 before:w-px before:bg-outline-variant">
+<!-- Accommodation Section -->
+<div class="relative pl-10 mb-stack-lg">
+<div class="absolute left-0 top-0 w-6 h-6 bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-xs">hotel</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 uppercase">Accommodation</h3>
+<div class="space-y-8">
+<!-- Primary Stay Card -->
+<div class="flex items-start gap-6 group">
+<div class="w-24 pt-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">Primary Stay</span>
+</div>
+<div class="flex-grow bg-white border border-outline-variant p-6 hover:shadow-lg transition-shadow duration-300 relative">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-primary">Hôtel de Crillon, A Rosewood Hotel</h4>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Set in an 18th-century palace on Place de la Concorde, this legendary luxury hotel offers an unparalleled Parisian experience.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface font-label-caps text-[10px] tracking-widest uppercase">Stay</span>
+<span class="px-3 py-1 bg-surface-container text-on-surface font-label-caps text-[10px] tracking-widest uppercase">Luxury</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day 1 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-0 w-6 h-6 bg-primary flex items-center justify-center">
+<div class="w-2 h-2 bg-white rounded-full"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 uppercase">Day 1: Arrival &amp; Seine</h3>
+<div class="space-y-8">
+<!-- Entry 1 -->
+<div class="flex items-start gap-6 group">
+<div class="w-24 pt-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">14:00</span>
+</div>
+<div class="flex-grow bg-white border border-outline-variant p-6 hover:shadow-lg transition-shadow duration-300 relative">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-primary">Hôtel de Crillon</h4>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Check-in and enjoy a welcome refreshment overlooking Place de la Concorde.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface font-label-caps text-[10px] tracking-widest uppercase">Stay</span>
+</div>
+</div>
+</div>
+<!-- Entry 2 -->
+<div class="flex items-start gap-6 group">
+<div class="w-24 pt-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">19:30</span>
+</div>
+<div class="flex-grow bg-white border border-outline-variant p-6 hover:shadow-lg transition-shadow duration-300 relative">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-primary">Le Jules Verne</h4>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Exceptional dining experience on the second floor of the Eiffel Tower.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface font-label-caps text-[10px] tracking-widest uppercase">Dinner</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Day 2 -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-0 w-6 h-6 bg-primary-fixed flex items-center justify-center">
+<div class="w-2 h-2 bg-primary rounded-full"></div>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-6 uppercase">Day 2: Art &amp; Heritage</h3>
+<div class="space-y-8">
+<!-- Entry 3 -->
+<div class="flex items-start gap-6 group">
+<div class="w-24 pt-1 flex-shrink-0">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase">10:00</span>
+</div>
+<div class="flex-grow bg-white border border-outline-variant p-6 hover:shadow-lg transition-shadow duration-300 relative">
+<div class="flex justify-between items-start mb-2">
+<h4 class="font-headline-md text-headline-md text-primary">The Louvre</h4>
+<div class="flex gap-2">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-error transition-colors">delete</button>
+</div>
+</div>
+<p class="text-on-surface-variant font-body-md mb-4">Private guided tour through the museum's hidden masterpieces.</p>
+<div class="flex gap-2">
+<span class="px-3 py-1 bg-surface-container text-on-surface font-label-caps text-[10px] tracking-widest uppercase">Cultural</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Map Preview & Stats -->
+<div class="lg:col-span-5">
+<div class="sticky top-[100px] space-y-gutter">
+<div class="bg-white border border-outline-variant overflow-hidden shadow-sm">
+<div class="p-6 border-b border-outline-variant flex justify-between items-center">
+<h3 class="font-label-caps text-label-caps uppercase tracking-widest">Route Overview</h3>
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">route</span>
+<span class="font-label-caps text-label-caps">4.2 KM</span>
+</div>
+</div>
+<div class="h-[400px] relative bg-surface-container-low grayscale">
+<img class="w-full h-full object-cover opacity-40" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUZQ9Z5Zy8Zk-dyQRIQVs43qOjBfV_OyRZ45Y5BPpbM_TaXMAEfzTUOf5COUMtWhSyXUs00-hIZ4zaxODkQB0F55PLu7Pn26OEWHzUo7H7xnmd-mbrH9kOw7K5LSl9afBb2FdYnM6pe7eu-ftmjE7ORNzqDs5fzO-iuENOzzW29VXLDuvcbEVCiXwsW32CO-N8wgagVvm4_M6V9Kxbx6n1b6DVHPHkV2m-3UfxtLb0N1XIhqKFBCFd0x40r5OrIuFsNay4avhSkyM"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<button class="bg-primary text-on-primary px-8 py-3 font-label-caps text-label-caps tracking-widest uppercase flex items-center gap-2 hover:bg-zinc-800 transition-colors shadow-2xl">
+<span class="material-symbols-outlined">explore</span>
+                                        Open Live Map
+                                    </button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="bg-white border border-outline-variant p-6">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase tracking-widest">Destinations</p>
+<p class="font-headline-lg text-headline-lg">12</p>
+</div>
+<div class="bg-white border border-outline-variant p-6">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase tracking-widest">Est. Cost</p>
+<p class="font-headline-lg text-headline-lg">€2.4K</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Actions -->
+<div class="max-w-container-max mx-auto px-margin-edge py-stack-md flex justify-end gap-4 mb-stack-lg border-t border-outline-variant mt-stack-lg pt-12">
+<button class="px-10 py-4 border border-outline text-primary font-label-caps text-label-caps hover:bg-surface-variant transition-colors tracking-widest uppercase">
+                Cancel Changes
+            </button>
+<button class="px-10 py-4 bg-primary text-on-primary font-label-caps text-label-caps hover:bg-primary/90 transition-colors tracking-widest uppercase shadow-xl">
+                Save Final Itinerary
+            </button>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-zinc-950 border-t border-zinc-800 w-full mt-auto flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6 font-plus-jakarta text-xs tracking-widest uppercase">
+<div class="text-xl font-bold text-white">AETHER</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="text-zinc-400 hover:text-white transition-colors" href="#">Privacy</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#">Terms</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#">Sustainability</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#">Contact</a>
+<a class="text-zinc-400 hover:text-white transition-colors" href="#">Instagram</a>
+</div>
+<div class="text-zinc-400 text-center md:text-right">
+            © 2024 AETHER LUXURY TRAVEL.
+        </div>
+</footer>
+</div>
+<script>
+    function toggleSidebar() {
+        const sidebar = document.getElementById('add-place-sidebar');
+        const wrapper = document.getElementById('main-layout-wrapper');
+        
+        sidebar.classList.toggle('open');
+        wrapper.classList.toggle('sidebar-open');
+    }
+</script>
+</body></html>

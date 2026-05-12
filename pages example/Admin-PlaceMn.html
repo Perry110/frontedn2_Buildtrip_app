@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelAdmin - Place Management Suite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#002113",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary-fixed": "#002117",
+                      "on-error": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "primary-fixed": "#b0f0d6",
+                      "outline": "#707974",
+                      "primary-fixed-dim": "#95d3ba",
+                      "on-background": "#191c1d",
+                      "inverse-primary": "#95d3ba",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "surface-container-high": "#e7e8e9",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f0f1f2",
+                      "outline-variant": "#bfc9c3",
+                      "surface-container-highest": "#e1e3e4",
+                      "surface-container-low": "#f3f4f5",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-surface": "#191c1d",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#064e3b",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#0b513d",
+                      "on-secondary-container": "#00714d",
+                      "primary": "#003527",
+                      "surface": "#f8f9fa",
+                      "background": "#f8f9fa",
+                      "surface-variant": "#e1e3e4",
+                      "surface-tint": "#2b6954",
+                      "tertiary-container": "#444444",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#404944",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed": "#e2e2e2",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary": "#2e2e2e",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#80bea6",
+                      "on-tertiary-container": "#b1b1b1",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "secondary-container": "#6cf8bb",
+                      "secondary": "#006c49"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "32px",
+                      "xl": "40px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "gutter": "20px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "body-sm": ["Plus Jakarta Sans"],
+                      "body-base": ["Plus Jakarta Sans"],
+                      "title-sm": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "data-tabular": ["Plus Jakarta Sans"]
+              },
+              "fontSize": {
+                      "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                      "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "body-base": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "title-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "display-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "data-tabular": ["13px", {"lineHeight": "1.2", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body { background-color: #F9FAFB; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .active-nav-border {
+            border-left: 4px solid #4edea3;
+        }
+    </style>
+</head>
+<body class="font-body-base text-on-background">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-50 bg-[#064E3B] border-r border-white/10 flex flex-col py-6 font-['Plus_Jakarta_SANS'] text-sm tracking-tight">
+<div class="px-6 mb-10">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="travel_explore">travel_explore</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-white uppercase tracking-wider">TravelAdmin</h1>
+<p class="text-[10px] text-emerald-400 font-medium">Suite v2.4</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+<span>Users</span>
+</a>
+<a class="flex items-center px-6 py-3 border-l-4 border-emerald-400 bg-emerald-400/10 text-white font-semibold scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="explore">explore</span>
+<span>Places</span>
+</a>
+<a class="flex items-center px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="star_rate">star_rate</span>
+<span>Reviews</span>
+</a>
+<a class="flex items-center px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="history">history</span>
+<span>Activity Logs</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-white/10">
+<a class="flex items-center px-6 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_circle">account_circle</span>
+<span>Profile Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] h-16 bg-white z-40 border-b border-gray-200 flex justify-between items-center px-8 font-['Plus_Jakarta_SANS'] text-sm font-medium">
+<div class="flex items-center gap-6 flex-1">
+<span class="text-lg font-black text-slate-900">Admin Suite</span>
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-emerald-500 rounded-lg">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-gray-50 border-none rounded-lg focus:ring-0 text-sm" placeholder="Search destinations..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4 ml-6">
+<button class="p-2 text-slate-500 hover:bg-gray-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-emerald-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-gray-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-px bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900">Alex Rivers</p>
+<p class="text-[10px] text-emerald-600">Lead Curator</p>
+</div>
+<img alt="Administrator profile thumbnail" class="w-10 h-10 rounded-full object-cover ring-2 ring-emerald-50" data-alt="A professional headshot of a middle-aged male administrator with a confident and friendly expression. He is wearing a sharp, charcoal-colored business suit against a soft, out-of-focus modern office background. The lighting is bright and even, reinforcing a professional and reliable atmosphere consistent with high-end corporate management software." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVlD9Rbe6vNvfVXq_pkClUu2Pf2NPABnOLLx1wRAvX6w82YPmfmCI147X_eolEuN5BfAWP0kRZ2LjUdZD4GFXAJWYIoAv4mfXK8R6Bm0p_vFaduNK-2nXXDDRfnpcKtf28xgs1czJ13sMkc9SQjAw10fKs5FCWuTuBVC-l4cCZbX8SAA2rmxTqxrp2eexXsnWJ0Hse45pRgCJv6V-0vzlzGS_urahW3P4EoOHudD6zkZvTXUfljXTZmmuEFPhA07Pg8TVcb3Z_azQ"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen">
+<div class="p-container-padding max-w-7xl mx-auto space-y-8">
+<!-- Hero / Welcome Section -->
+<div class="relative h-[240px] rounded-xl overflow-hidden mb-8">
+<img alt="Hero Landscape" class="w-full h-full object-cover" data-alt="A breathtaking panoramic view of a lush mountain range at sunrise, with deep emerald green valleys and mist clinging to the peaks. The lighting is warm and golden, casting soft shadows and highlighting the texture of the forest. The overall mood is majestic and tranquil, aligning with a premium travel and destination management aesthetic that emphasizes natural beauty and high-end curation." src="https://lh3.googleusercontent.com/aida/ADBb0uiEeYFVZs26ZDFTRK12jPlCW1d8GByHiaa-8x6V9mKHf96lyCuBRS2bW-ZsM60aSX_Hh9WljDdnTnZVHoakfWgKGwJ9ZFXBIQCohE4trT0mT6IG7PB4HthkcPRA6o4U5O-jocFh5877zJUdVqu1_y2X0LX9YF_s37FupzCY3qaBd7sHPYoOn6dUv8hdxeUO5k9hexunQe_6Hzb2NENkLeEmyxiRyLAcOL3evodRRhNMzMdy_HhJI0f4l1pR7qCtynZOgmD2xzVK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex flex-col justify-end p-8">
+<h2 class="font-display-lg text-white mb-2">Curate the World</h2>
+<p class="text-white/80 max-w-xl font-body-base">Manage global destinations, verify quality standards, and publish breathtaking locations to the primary traveler network.</p>
+</div>
+</div>
+<!-- Management Header & Tabs -->
+<div class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-gray-200 pb-1">
+<div class="flex gap-8">
+<button class="pb-4 px-1 border-b-2 border-emerald-600 font-title-sm text-emerald-600">All Places</button>
+<button class="pb-4 px-1 border-b-2 border-transparent font-title-sm text-slate-500 hover:text-slate-900 transition-colors">Pending</button>
+<button class="pb-4 px-1 border-b-2 border-transparent font-title-sm text-slate-500 hover:text-slate-900 transition-colors">Published</button>
+<button class="pb-4 px-1 border-b-2 border-transparent font-title-sm text-slate-500 hover:text-slate-900 transition-colors">Rejected</button>
+</div>
+<div class="pb-4 flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white border border-slate-900 rounded-lg font-body-base hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-emerald-600 text-white rounded-lg font-body-base hover:bg-emerald-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+                        New Destination
+                    </button>
+</div>
+</div>
+<!-- Featured Grid (Bento Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<!-- Add New Destination Card -->
+<div class="group border-2 border-dashed border-gray-300 rounded-xl flex flex-col items-center justify-center p-8 hover:border-emerald-500 hover:bg-emerald-50/30 transition-all cursor-pointer">
+<div class="w-16 h-16 rounded-full bg-gray-100 flex items-center justify-center mb-4 group-hover:bg-emerald-100 transition-colors">
+<span class="material-symbols-outlined text-gray-400 group-hover:text-emerald-600" data-icon="add_location_alt" style="font-size: 32px;">add_location_alt</span>
+</div>
+<span class="font-title-sm text-slate-900">Add New Destination</span>
+<p class="text-xs text-slate-500 mt-1">Register a new curated spot</p>
+</div>
+<!-- Place Card 1 -->
+<div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-all">
+<div class="h-40 relative">
+<img alt="Maldives" class="w-full h-full object-cover" data-alt="A crystal clear turquoise lagoon in the Maldives with a white sand beach and a few tropical palm trees. The sun is shining brightly from a clear blue sky, creating shimmering reflections on the water's surface. The style is vibrant and high-contrast, emphasizing a luxury travel aesthetic with a clean, light-mode feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5DEFmJMS2_tSFl8zjeYkiPXRSQ29Y4dnxz1gebr_i97X4mpCBE1syo3SP8EvkfLadns13NtXHz5Awhhra_nyANQoXyw2fUIlKx-CyhsEV41Q7X4TtAB6S6ygn_PoQSTNuuxX51Fe8aR7WN3gz2o0PRSi16pf-bJr4i4zZpbUgm5XZ3n8kb9Ae4lYpaQhQ3J3M-aAbXlMTghjnQ4LEt_Z0n3-ojcmz_xL7eBJwjPjxWiWKYNnYgdea_aLIjbPUNRyqc_8_pDL4ooA"/>
+<span class="absolute top-3 right-3 px-2 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded uppercase tracking-wider">Published</span>
+</div>
+<div class="p-4">
+<p class="text-xs font-label-caps text-emerald-600 mb-1">COASTAL • MALDIVES</p>
+<h3 class="font-title-sm text-slate-900">Velassaru Island</h3>
+<div class="flex items-center gap-1 mt-2 text-slate-500">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs">4.9 (1.2k reviews)</span>
+</div>
+</div>
+</div>
+<!-- Place Card 2 -->
+<div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-all">
+<div class="h-40 relative">
+<img alt="Yosemite" class="w-full h-full object-cover" data-alt="A dramatic view of Yosemite Valley featuring El Capitan and Half Dome under a clear, crisp sky. The valley floor is lush with deep forest greens and golden meadows, reflecting the administrative theme's color palette. The lighting is dramatic and high-definition, showcasing the grand scale and pristine nature of the destination." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC9g4DyrjOCGhGfu5OR__x0GMX8EzHkUqL3jKY8RhAofJxzI1M6p-qDnLyHM6ulBeO-RxufjdKyuLh82HHtV4w2tpSnlwraAJpWcHzpmVi1p9dbSIRedC1MvvoQHABnqjYIB5O8I4mQuhU6OQFp-iH4Xa9ut2qSbWl5FlePhr-Zb5rDYS30M8R2EfGDG8neCkS1_0zSjqK1Fs58CUHLq8DqTesm09QaNGGOUDLfnTq1wvUl5CTP35dHbybYdoxIRIys-UV8l2XYGUY"/>
+<span class="absolute top-3 right-3 px-2 py-1 bg-amber-100 text-amber-800 text-[10px] font-bold rounded uppercase tracking-wider">Pending</span>
+</div>
+<div class="p-4">
+<p class="text-xs font-label-caps text-emerald-600 mb-1">NATURE • USA</p>
+<h3 class="font-title-sm text-slate-900">Yosemite Valley</h3>
+<div class="flex items-center gap-1 mt-2 text-slate-500">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs">4.8 (850 reviews)</span>
+</div>
+</div>
+</div>
+<!-- Place Card 3 -->
+<div class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-emerald-500/50 transition-all">
+<div class="h-40 relative">
+<img alt="Kyoto" class="w-full h-full object-cover" data-alt="A serene traditional Japanese temple in Kyoto surrounded by vibrant autumn foliage in shades of crimson and orange. A stone path leads through a meticulous moss garden. The lighting is soft and diffused, creating a peaceful and culturally rich atmosphere that reflects high-quality curation and administrative precision." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEuSQjrBiiNAQljpjVlXRWfmRNQZ8wBSUG0gkGXi_CkP2sUF2o6Erz02xErnYP1Gz6wJ5nNxDjsVHYMSLmteRrnyj62o9LDfboLHEQ79e17rMB4YCazfZrleY3B-8aGZdicg3aETbUXhVIooFlnHD9kdrlmXL8kGmKdD9Axy1AcQ3pQnRHTmsN3A8Oiwg1CC6uVRSZq6y4KT7te7xulVwYWoxX6dJhcGADy1EwPvduAxg3RyXxF52BsORHad98GFZ5c5m4g9U_buM"/>
+<span class="absolute top-3 right-3 px-2 py-1 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded uppercase tracking-wider">Published</span>
+</div>
+<div class="p-4">
+<p class="text-xs font-label-caps text-emerald-600 mb-1">CULTURAL • JAPAN</p>
+<h3 class="font-title-sm text-slate-900">Arashiyama District</h3>
+<div class="flex items-center gap-1 mt-2 text-slate-500">
+<span class="material-symbols-outlined text-xs" data-icon="star" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-xs">4.9 (2.1k reviews)</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Banner Section -->
+<div class="relative rounded-xl overflow-hidden bg-emerald-900 h-32 flex items-center px-10">
+<img alt="Banner background" class="absolute inset-0 w-full h-full object-cover opacity-30" data-alt="A blurred, artistic background featuring abstract shapes of forest green and white, suggesting a high-speed journey through a natural landscape. The lighting is cool and professional, with streaks of light that add a sense of modern movement and efficiency, perfectly complementing the administrative control panel's aesthetic." src="https://lh3.googleusercontent.com/aida/ADBb0ughvBnj4-1EfLPMFIRmrbGebwMTF1XCiFKd_hAc-JrC5KWEeUD5MOWtjQGu65zyBbiRpa8XimBd86t3IJNXAn0C8XtyafyR5HmXTbNiN2RqXVXPNduIPT7rSCaPAg48sOZpofpxOkwNzOXYm-m5OVUGRcnUKEAcitG0Ihg6Bw3mHqjwTQarDlgVYFYztOtjJWyKF1ZgoDBXoel9jEbytC-kvMv2moWBSlg_VGxJQ9AbHu2Mv4dxunbCMtN99wGQLPnc3F_XYJZ4uQ"/>
+<div class="relative z-10 flex w-full justify-between items-center">
+<div>
+<h4 class="text-white font-title-sm mb-1">Seasonal Curation Event</h4>
+<p class="text-emerald-300 text-xs">Summer destinations are now open for priority review and publishing.</p>
+</div>
+<button class="px-6 py-2 bg-white text-emerald-900 font-bold rounded-lg hover:bg-emerald-50 transition-colors">Start Review</button>
+</div>
+</div>
+<!-- Place Directory Table -->
+<div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+<div class="p-6 border-b border-gray-100 flex justify-between items-center">
+<h3 class="font-headline-md text-slate-900">Place Directory</h3>
+<div class="flex items-center gap-4">
+<span class="text-xs text-slate-400">Showing 12 of 1,248 destinations</span>
+<div class="flex border border-gray-200 rounded-lg overflow-hidden">
+<button class="p-2 bg-gray-50 border-r border-gray-200 text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="p-2 bg-white text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-gray-50 text-slate-500 font-label-caps uppercase text-[10px] tracking-widest border-b border-gray-200">
+<tr>
+<th class="px-6 py-4">Place</th>
+<th class="px-6 py-4">Category</th>
+<th class="px-6 py-4">Location</th>
+<th class="px-6 py-4">Status</th>
+<th class="px-6 py-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 font-data-tabular">
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Taj Mahal" class="w-10 h-10 rounded-lg object-cover" data-alt="A detailed, close-up view of the Taj Mahal's intricate marble architecture during the soft light of dawn. The white marble is tinted with gentle pinks and golds from the rising sun. The image is crisp and professional, fitting the high-quality curation standards of the travel administration platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJIDSb5eSf-tfN9I7TxWs39XQVD87cty74M9K6d17kxRCZGgE7-gF5cjd8LWUpP8MLR69lbFNTLToWX_c1hpEtGPJhPsNUU-d8mAQOxA4TstEWTHd0EcA-kxe4tSqXS0plrxhJdfj5AseQO4-ZhkdFHc3oXitn9XSAA-1bnqRI_ZPvkEkiV5Us4rZFNSPwghoRr3iUN9XF427I4xXi1-CQIFWv2BfnWl6VUQobxnId66cou3r44j7KW91IGurhoXtmUMfJf5OEkI4"/>
+<div>
+<p class="font-bold text-slate-900">Taj Mahal</p>
+<p class="text-[10px] text-slate-400">ID: DEST-9921</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase">Monument</span>
+</td>
+<td class="px-6 py-4 text-slate-600">Agra, India</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-emerald-800">PUBLISHED</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-red-600 transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Cinque Terre" class="w-10 h-10 rounded-lg object-cover" data-alt="The colorful hillside houses of Cinque Terre overlooking a vibrant Mediterranean harbor at sunset. The lighting is warm and golden, saturating the yellows, oranges, and pinks of the architecture against the deep blue water. The aesthetic is high-end and aspirational, consistent with luxury destination management." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG7EEg-HKo3DgsZcMplMIGK5dBDy302t0pRa1c1yE7MGxCWNhkQRQroEqKYNjCg-f1T-sS7GW5a0hjKfjp6zT41HHLTObUuseCOWb9J6fWwLtFvVDkwj4JH-GLPuFszBKhy2g_hBjcqu0ZxV9ddfWlxcoceOJoOpjZkG_18jXHlg255VjHVrFVjff6Tkzzof_wuOJFjPKRfQT5HmRRN2C-fmjeo0DRDb1wZsY0dN9r4LAFKNj7LmQHBWyDnZyj4dYAvWtE_w6x4J4"/>
+<div>
+<p class="font-bold text-slate-900">Vernazza Village</p>
+<p class="text-[10px] text-slate-400">ID: DEST-4432</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase">Coastal</span>
+</td>
+<td class="px-6 py-4 text-slate-600">Liguria, Italy</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-xs font-semibold text-amber-800">PENDING</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-red-600 transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Paris" class="w-10 h-10 rounded-lg object-cover" data-alt="A wide-angle evening shot of the Eiffel Tower illuminated against a dark blue sky, with the Trocadéro fountains in the foreground. The lighting is sharp and elegant, highlighting the intricate ironwork. The mood is sophisticated and romantic, representing top-tier urban destination curation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBPihScrMAHALwSZWAs53YRJf8qlEalYxTdH0yiO27WJcWOTkBVaV73zaexI79TE1ze5NtESFVgpY_MvaInJVX1bzJ9Lbe0tbI_7-khf1ZUOofGKUfGiSydKv4TCIQq3Nkvr0JHSAn7NLGTQJ0M8bN-7XrCwplWHV7vF-L3O5hxOwXWYZM2Eiu73I4uFqEqDcLlA-cg4qfhX6OcGu2GZtkKxI-iby1tSzNtzzuWysQa_goddn45lLvauZ9UjWijuu8QMJo3dKJx9Qg"/>
+<div>
+<p class="font-bold text-slate-900">Eiffel Tower</p>
+<p class="text-[10px] text-slate-400">ID: DEST-1120</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase">Landmark</span>
+</td>
+<td class="px-6 py-4 text-slate-600">Paris, France</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-xs font-semibold text-emerald-800">PUBLISHED</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-red-600 transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Swiss Alps" class="w-10 h-10 rounded-lg object-cover" data-alt="A picturesque wooden chalet nestled in the Swiss Alps, surrounded by snow-capped peaks and evergreen forests under a brilliant winter sun. The air looks crisp and the colors are vibrant, with high contrast between the white snow and the dark wood. The style is pristine and adventurous, suitable for high-end winter travel curation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNyJI6OQOAWAhEabzBTfZUk6Qoc-cq-NGxZyfmSnPrBiO13M3o-MIGIcyJbfNbWj1qC61xdsyHWmGhq8rzriZPte_XoKgrC0lyIJu1oi-mDvL-yIdamVRidhaFkXdE4nYQdYAqEiMwJIEUl6gpYzlMNbl4sQHSdZtF53r4p_Xx9Pm0mrHZKYNDXu7GZcBK0p_v0abWWYnOTS9MacLAMmVIHZ2iYWzlIRazRR2s3CJg_SpyftE7zdvQahpVlkq5nC3VLcXyv6Q0Uzo"/>
+<div>
+<p class="font-bold text-slate-900">Zermatt Retreat</p>
+<p class="text-[10px] text-slate-400">ID: DEST-8871</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase">Mountain</span>
+</td>
+<td class="px-6 py-4 text-slate-600">Valais, Switzerland</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-red-500"></span>
+<span class="text-xs font-semibold text-red-800">REJECTED</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 text-slate-400 hover:text-red-600 transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</main>
+</body></html>

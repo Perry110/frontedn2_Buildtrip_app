@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "on-secondary-fixed": "#002113",
+                  "secondary-fixed-dim": "#4edea3",
+                  "on-primary-fixed": "#002117",
+                  "on-error": "#ffffff",
+                  "surface-container": "#edeeef",
+                  "primary-fixed": "#b0f0d6",
+                  "outline": "#707974",
+                  "primary-fixed-dim": "#95d3ba",
+                  "on-background": "#191c1d",
+                  "inverse-primary": "#95d3ba",
+                  "on-secondary-fixed-variant": "#005236",
+                  "tertiary-fixed-dim": "#c6c6c6",
+                  "surface-container-high": "#e7e8e9",
+                  "on-tertiary": "#ffffff",
+                  "error-container": "#ffdad6",
+                  "inverse-on-surface": "#f0f1f2",
+                  "outline-variant": "#bfc9c3",
+                  "surface-container-highest": "#e1e3e4",
+                  "surface-container-low": "#f3f4f5",
+                  "secondary-fixed": "#6ffbbe",
+                  "on-surface": "#191c1d",
+                  "on-error-container": "#93000a",
+                  "on-primary": "#ffffff",
+                  "primary-container": "#064e3b",
+                  "error": "#ba1a1a",
+                  "on-primary-fixed-variant": "#0b513d",
+                  "on-secondary-container": "#00714d",
+                  "primary": "#003527",
+                  "surface": "#f8f9fa",
+                  "background": "#f8f9fa",
+                  "surface-variant": "#e1e3e4",
+                  "surface-tint": "#2b6954",
+                  "tertiary-container": "#444444",
+                  "on-secondary": "#ffffff",
+                  "on-surface-variant": "#404944",
+                  "surface-dim": "#d9dadb",
+                  "tertiary-fixed": "#e2e2e2",
+                  "surface-bright": "#f8f9fa",
+                  "tertiary": "#2e2e2e",
+                  "on-tertiary-fixed-variant": "#474747",
+                  "inverse-surface": "#2e3132",
+                  "surface-container-lowest": "#ffffff",
+                  "on-primary-container": "#80bea6",
+                  "on-tertiary-container": "#b1b1b1",
+                  "on-tertiary-fixed": "#1b1b1b",
+                  "secondary-container": "#6cf8bb",
+                  "secondary": "#006c49"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "container-padding": "32px",
+                  "xl": "40px",
+                  "unit": "4px",
+                  "lg": "24px",
+                  "xs": "4px",
+                  "md": "16px",
+                  "gutter": "20px",
+                  "sm": "8px"
+          },
+          "fontFamily": {
+                  "label-caps": ["Plus Jakarta Sans"],
+                  "body-sm": ["Plus Jakarta Sans"],
+                  "body-base": ["Plus Jakarta Sans"],
+                  "title-sm": ["Plus Jakarta Sans"],
+                  "display-lg": ["Plus Jakarta Sans"],
+                  "headline-md": ["Plus Jakarta Sans"],
+                  "data-tabular": ["Plus Jakarta Sans"]
+          },
+          "fontSize": {
+                  "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                  "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "body-base": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                  "title-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                  "display-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                  "data-tabular": ["13px", {"lineHeight": "1.2", "fontWeight": "500"}]
+          }
+        },
+      },
+    }
+  </script>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-50 bg-[#064E3B] dark:bg-slate-950 border-r border-white/10 flex flex-col py-6 font-['Plus_Jakarta_SANS'] text-sm tracking-tight">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-500 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="travel_explore">travel_explore</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-bold text-white uppercase tracking-wider">TravelAdmin</span>
+<span class="text-[10px] text-emerald-400/70 font-medium tracking-widest uppercase">Suite v2.4</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1 px-3">
+<a class="flex items-center px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="dashboard">dashboard</span>
+        Dashboard
+      </a>
+<a class="flex items-center px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="group">group</span>
+        Users
+      </a>
+<a class="flex items-center px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="explore">explore</span>
+        Places
+      </a>
+<a class="flex items-center px-4 py-3 rounded-lg border-l-4 border-emerald-400 bg-emerald-400/10 text-white font-semibold transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3 text-emerald-400" data-icon="star_rate">star_rate</span>
+        Reviews
+      </a>
+<a class="flex items-center px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="history">history</span>
+        Activity Logs
+      </a>
+</nav>
+<div class="px-3 pt-6 border-t border-white/10">
+<a class="flex items-center px-4 py-3 rounded-lg text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="account_circle">account_circle</span>
+        Profile Settings
+      </a>
+</div>
+</aside>
+<!-- TopAppBar -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] z-40 bg-white border-b border-gray-200 flex justify-between items-center h-16 px-8 ml-[260px] font-['Plus_Jakarta_SANS'] text-sm font-medium">
+<div class="flex items-center flex-1 max-w-xl">
+<div class="relative w-full group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" data-icon="search">search</span>
+<input class="w-full bg-slate-50 border-gray-200 rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-secondary focus:border-transparent transition-all" placeholder="Search reviews, destinations, or users..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-slate-500">
+<button class="p-2 hover:bg-gray-50 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 hover:bg-gray-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 hover:bg-gray-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="status_check">check</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900 leading-none">Admin Suite</p>
+<p class="text-[10px] text-slate-500 mt-1">Review Moderator</p>
+</div>
+<img alt="Administrator profile thumbnail" class="w-10 h-10 rounded-full object-cover border-2 border-secondary-fixed" data-alt="A professional headshot of a travel operations manager with a confident and friendly expression. The portrait is taken in a brightly lit, modern office environment with soft natural light streaming from large windows. The overall aesthetic is clean and professional, featuring a high-key color palette of whites and soft grays that aligns with a corporate admin suite identity." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrH3ZFdUTRs01d2m8nOZxMb6LtRQTTn30pMD5y_9i7WkPdpV-h6GMkAbBhufDl-Shy7jwyFnYoiSvTI9J1spKSQT-GBHeUGUdjHb1nkD3CHrYLsA2MVRvgprpjQD5-cJsxrsjwvej-IgIivb3G7uuuNgUPmpmGP6zS2KizjcE1anCJLjQwKdgjVKxWPiz6ODultQlI3xm4I7MDhUJy1MH5n3l5a0-BBoQUDgeG-BgIZZS2LVDv_700w2gpvrW_0UKSkGjR2XTNye0"/>
+</div>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="ml-[260px] pt-16 min-h-screen bg-[#F9FAFB]">
+<div class="p-container-padding">
+<!-- Page Title & Hero Action -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<h1 class="font-display-lg text-display-lg text-primary mb-1">Review Moderation</h1>
+<p class="font-body-base text-on-surface-variant">Monitor and manage user feedback across all global destinations.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 border border-slate-900 text-slate-900 rounded-lg font-bold flex items-center gap-2 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="file_download">file_download</span>
+            Export CSV
+          </button>
+<button class="px-4 py-2 bg-slate-900 text-white rounded-lg font-bold flex items-center gap-2 hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-lg" data-icon="auto_awesome">auto_awesome</span>
+            Run Spam Filter
+          </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-4 gap-gutter mb-8">
+<div class="bg-white p-lg rounded-xl border border-gray-200 flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-error-container text-on-error-container rounded-lg material-symbols-outlined" data-icon="flag">flag</span>
+<span class="text-error font-bold text-xs">+12%</span>
+</div>
+<div class="mt-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Pending Flags</p>
+<p class="font-headline-md text-headline-md text-slate-900">142</p>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-gray-200 flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-secondary-container text-on-secondary-container rounded-lg material-symbols-outlined" data-icon="forum">forum</span>
+<span class="text-secondary font-bold text-xs">88% target</span>
+</div>
+<div class="mt-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Total Reviews</p>
+<div class="flex items-end gap-2">
+<p class="font-headline-md text-headline-md text-slate-900 leading-none">12.5k</p>
+<p class="text-xs text-on-surface-variant pb-1">/ 15k</p>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 88%"></div>
+</div>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-gray-200 flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-primary-fixed text-on-primary-fixed rounded-lg material-symbols-outlined" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<div class="flex items-center gap-1 text-secondary font-bold text-xs">
+              Top Rated
+            </div>
+</div>
+<div class="mt-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Avg Rating</p>
+<div class="flex items-center gap-2">
+<p class="font-headline-md text-headline-md text-slate-900">4.8</p>
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star_half">star_half</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-white p-lg rounded-xl border border-gray-200 flex flex-col gap-sm">
+<div class="flex justify-between items-start">
+<span class="p-2 bg-surface-container-highest text-slate-700 rounded-lg material-symbols-outlined" data-icon="visibility_off">visibility_off</span>
+<span class="text-slate-500 font-bold text-xs">-4% this week</span>
+</div>
+<div class="mt-2">
+<p class="font-label-caps text-label-caps text-on-surface-variant mb-1 uppercase">Auto-Hidden</p>
+<p class="font-headline-md text-headline-md text-slate-900">328</p>
+</div>
+</div>
+</div>
+<!-- Filters Row -->
+<div class="bg-white p-md rounded-xl border border-gray-200 mb-6 flex justify-between items-center">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-primary text-white rounded-lg text-sm font-bold">All Reviews</button>
+<button class="px-4 py-2 text-slate-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition-colors">Kyoto, Japan</button>
+<button class="px-4 py-2 text-slate-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition-colors">Swiss Alps</button>
+<button class="px-4 py-2 text-slate-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition-colors">Santorini</button>
+<button class="px-4 py-2 text-slate-600 hover:bg-gray-100 rounded-lg text-sm font-medium transition-colors">Bali, Indonesia</button>
+</div>
+<div class="flex gap-3">
+<select class="bg-slate-50 border-gray-200 rounded-lg text-xs font-bold text-slate-700 focus:ring-secondary pr-10">
+<option>Latest First</option>
+<option>Lowest Rated</option>
+<option>Highest Rated</option>
+<option>Most Flagged</option>
+</select>
+<button class="p-2 text-slate-500 border border-gray-200 rounded-lg hover:bg-gray-50">
+<span class="material-symbols-outlined text-xl" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Reviews Table -->
+<div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-gray-50 border-b border-gray-200">
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase">User Details</th>
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase">Destination</th>
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase">Review Content</th>
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase">Rating</th>
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase">Status</th>
+<th class="p-md font-label-caps text-label-caps text-on-surface-variant uppercase text-center">Visibility</th>
+<th class="p-md"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<!-- Review Row 1 -->
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<img alt="User avatar" class="w-9 h-9 rounded-full object-cover" data-alt="A vibrant portrait of a young female traveler with a radiant smile, photographed in warm, golden hour sunlight. The background is a soft-focus tropical landscape with lush green foliage. The image style is bright and high-contrast, utilizing a clean aesthetic suitable for a travel review platform." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-12wqcge19aekytdauc9VBUQM_jluE3BIQF3Qi5Eqq1jbOp8wpEO-nKbZu-SkmuOcxWKLySPLaaOdEvKKY_KQOfL6qqITjyg5WOwdUqZdmIOq9cpx7ltornmIdUEsFGCxX1xBsFeg4eOhWLnXUEAoGV6aEEA4ALAxLEFq_KnmbUncNkWCVihhxPaaEY-tR6s9_pLRKYfqKRt20AgziuLrpMDQhDpRiYYO595iBae_QODlkFJDR65EhIWvcKHhIIHaatXZMWLKq3Y"/>
+<div>
+<p class="font-body-base font-bold text-slate-900">Sarah Jenkins</p>
+<p class="text-[11px] text-on-surface-variant">ID: #449021</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="font-data-tabular text-slate-700">Kyoto, Japan</span>
+</td>
+<td class="p-md max-w-[320px]">
+<p class="font-body-sm text-on-surface-variant line-clamp-2">"The bamboo forest was magical! However, the guided tour felt a bit rushed towards the end. Great food recommendations though!"</p>
+</td>
+<td class="p-md">
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_outline">star_outline</span>
+</div>
+</td>
+<td class="p-md">
+<span class="px-2 py-1 bg-secondary-fixed/20 text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Verified</span>
+</td>
+<td class="p-md">
+<div class="flex justify-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Review Row 2 (Spam Flagged) -->
+<tr class="group hover:bg-error-container/10 transition-colors bg-error-container/5">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-gray-200 flex items-center justify-center text-gray-400">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+</div>
+<div>
+<p class="font-body-base font-bold text-slate-900">Bot_User_99</p>
+<p class="text-[11px] text-on-surface-variant">ID: #992104</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="font-data-tabular text-slate-700">Santorini</span>
+</td>
+<td class="p-md max-w-[320px]">
+<p class="font-body-sm text-error font-medium">"GET FREE CRYPTO NOW AT LINK.COM!!! BEST DEALS EVER!!!"</p>
+</td>
+<td class="p-md">
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_outline">star_outline</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_outline">star_outline</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_outline">star_outline</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star_outline">star_outline</span>
+</div>
+</td>
+<td class="p-md">
+<div class="flex items-center gap-1 text-error text-[10px] font-bold uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]" data-icon="report">report</span>
+                  Flagged Spam
+                </div>
+</td>
+<td class="p-md">
+<div class="flex justify-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="px-3 py-1 bg-error text-white rounded text-[10px] font-bold uppercase hover:bg-red-700 transition-colors">Delete</button>
+</td>
+</tr>
+<!-- Review Row 3 -->
+<tr class="group hover:bg-gray-50 transition-colors">
+<td class="p-md">
+<div class="flex items-center gap-3">
+<img alt="User avatar" class="w-9 h-9 rounded-full object-cover" data-alt="A close-up portrait of a male adventurer in his 30s, wearing outdoor gear, with a majestic mountain range in the background. The lighting is crisp and clear, reflecting a bright morning in the alps. The color palette is composed of cool blues and earthy tones, maintaining a high-contrast, modern professional look for a user profile." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC5UWMyIkbKdtZxfKSYgFGQsX25OFNpMoBPMPCvb99Csezx0Hff5CUrLW9nMmIOyZttXiUY274AA8780DHmP9KspQZ9K22npvq1GOPjJbZy9IfGZKAYvHZxffWjPtS-T7VCZxo4LNKgWAWyOx4SZR3872nFpgggY7EUJ7IIQn76HselYt6ZXBVjR7Bcw1LK_QTX9lNrBsVfC7huzdOvT7L6A7rOZIxab0vWVesDnHGC7ejfi8pwj6KfFan8QoShiVwzKBU1e-Zob6s"/>
+<div>
+<p class="font-body-base font-bold text-slate-900">Marcus Thorne</p>
+<p class="text-[11px] text-on-surface-variant">ID: #338190</p>
+</div>
+</div>
+</td>
+<td class="p-md">
+<span class="font-data-tabular text-slate-700">Swiss Alps</span>
+</td>
+<td class="p-md max-w-[320px]">
+<p class="font-body-sm text-on-surface-variant line-clamp-2">"Breathtaking views and impeccable service. The chalet was exactly as described. Worth every penny."</p>
+</td>
+<td class="p-md">
+<div class="flex text-secondary-fixed-dim">
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</td>
+<td class="p-md">
+<span class="px-2 py-1 bg-secondary-fixed/20 text-on-secondary-container rounded-full text-[10px] font-bold uppercase tracking-wider">Top Reviewer</span>
+</td>
+<td class="p-md">
+<div class="flex justify-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</div>
+</div>
+</td>
+<td class="p-md text-right">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined" data-icon="more_vert">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Pagination -->
+<div class="p-md bg-gray-50 border-t border-gray-200 flex justify-between items-center">
+<p class="text-xs text-on-surface-variant font-medium">Showing 1 to 10 of 1,240 reviews</p>
+<div class="flex gap-2">
+<button class="p-2 border border-gray-200 rounded-lg bg-white text-slate-400 hover:text-slate-900 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="px-3 py-1 bg-slate-900 text-white rounded-lg text-xs font-bold">1</button>
+<button class="px-3 py-1 bg-white border border-gray-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-gray-50 transition-colors">2</button>
+<button class="px-3 py-1 bg-white border border-gray-200 text-slate-600 rounded-lg text-xs font-bold hover:bg-gray-50 transition-colors">3</button>
+<button class="p-2 border border-gray-200 rounded-lg bg-white text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Analysis Bento Grid -->
+<div class="mt-8 grid grid-cols-3 gap-gutter">
+<div class="col-span-2 bg-white rounded-xl border border-gray-200 overflow-hidden h-[300px] flex flex-col">
+<div class="p-md border-b border-gray-100 flex justify-between items-center">
+<h3 class="font-title-sm text-title-sm text-slate-900">Destination Satisfaction Heatmap</h3>
+<span class="text-xs text-secondary font-bold">Live Data</span>
+</div>
+<div class="flex-1 relative">
+<img class="w-full h-full object-cover" data-alt="A stylized, clean data visualization map showing global travel destinations. The map is rendered in a minimalist corporate style with a palette of deep forest greens, emerald accents, and soft gray landmasses. Subtle glowing hotspots indicate high volumes of positive user reviews. The lighting is digital and crisp, emphasizing data clarity and modern administrative aesthetics." src="https://lh3.googleusercontent.com/aida/ADBb0uiEeYFVZs26ZDFTRK12jPlCW1d8GByHiaa-8x6V9mKHf96lyCuBRS2bW-ZsM60aSX_Hh9WljDdnTnZVHoakfWgKGwJ9ZFXBIQCohE4trT0mT6IG7PB4HthkcPRA6o4U5O-jocFh5877zJUdVqu1_y2X0LX9YF_s37FupzCY3qaBd7sHPYoOn6dUv8hdxeUO5k9hexunQe_6Hzb2NENkLeEmyxiRyLAcOL3evodRRhNMzMdy_HhJI0f4l1pR7qCtynZOgmD2xzVK"/>
+<div class="absolute inset-0 bg-gradient-to-t from-white/20 to-transparent"></div>
+</div>
+</div>
+<div class="bg-primary-container p-lg rounded-xl flex flex-col justify-between text-white relative overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover mix-blend-overlay opacity-30" data-alt="An abstract background texture featuring organic, flowing patterns that evoke the feeling of topographical maps or serene natural landscapes. The color palette consists of varying shades of deep emerald and charcoal green. The lighting is moody and sophisticated, providing a professional and environmentally-conscious atmosphere to the UI element." src="https://lh3.googleusercontent.com/aida/ADBb0ughvBnj4-1EfLPMFIRmrbGebwMTF1XCiFKd_hAc-JrC5KWEeUD5MOWtjQGu65zyBbiRpa8XimBd86t3IJNXAn0C8XtyafyR5HmXTbNiN2RqXVXPNduIPT7rSCaPAg48sOZpofpxOkwNzOXYm-m5OVUGRcnUKEAcitG0Ihg6Bw3mHqjwTQarDlgVYFYztOtjJWyKF1ZgoDBXoel9jEbytC-kvMv2moWBSlg_VGxJQ9AbHu2Mv4dxunbCMtN99wGQLPnc3F_XYJZ4uQ"/>
+<div class="relative z-10">
+<p class="font-label-caps text-label-caps text-emerald-400 uppercase mb-2">Efficiency Insight</p>
+<h3 class="font-headline-md text-headline-md mb-4 leading-tight">AI Moderation is handling 94.2% of spam attempts.</h3>
+<p class="font-body-sm text-emerald-100/80 mb-6">Your manual workload has decreased by 22 hours this month compared to the previous period.</p>
+</div>
+<button class="relative z-10 w-full py-3 bg-white text-slate-900 rounded-lg font-bold hover:bg-emerald-50 transition-colors">View Detailed Report</button>
+</div>
+</div>
+</div>
+</main>
+</body></html>

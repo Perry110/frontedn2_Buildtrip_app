@@ -1,0 +1,47 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+@import './styles/palette.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans overflow-x-hidden;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    vertical-align: middle;
+  }
+}
+
+@layer components {
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--palette-hero-from) 0%,
+      var(--palette-hero-via) 55%,
+      var(--palette-hero-to) 100%
+    );
+  }
+
+  .surface-card {
+    @apply bg-white border border-outline-variant p-6 transition-shadow duration-300 hover:shadow-md;
+  }
+
+  .btn-home-primary {
+    @apply px-6 py-3 bg-surface-container-lowest text-primary font-label-caps text-label-caps tracking-wider uppercase hover:bg-surface-container transition-colors;
+  }
+
+  .btn-home-secondary {
+    @apply px-6 py-3 border border-on-media/60 text-on-media font-label-caps text-label-caps tracking-wider uppercase hover:bg-on-media/10 transition-colors;
+  }
+}

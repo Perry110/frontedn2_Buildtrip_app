@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Voyage Noir | Paris Nocturne - TimeGrid</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "secondary-container": "#d6d4d3",
+                        "on-background": "#1b1b1b",
+                        "tertiary-fixed-dim": "#474747",
+                        "inverse-on-surface": "#f1f1f1",
+                        "tertiary-fixed": "#5e5e5e",
+                        "surface-container-low": "#f3f3f3",
+                        "on-secondary-container": "#1b1c1c",
+                        "on-primary-fixed-variant": "#e2e2e2",
+                        "error": "#ba1a1a",
+                        "primary": "#000000",
+                        "background": "#f9f9f9",
+                        "surface-container-high": "#e8e8e8",
+                        "on-surface": "#1b1b1b",
+                        "on-secondary-fixed-variant": "#3c3b3b",
+                        "on-error-container": "#410002",
+                        "primary-fixed-dim": "#474747",
+                        "inverse-surface": "#303030",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "on-tertiary-fixed-variant": "#e2e2e2",
+                        "on-surface-variant": "#474747",
+                        "on-primary-fixed": "#ffffff",
+                        "on-primary-container": "#ffffff",
+                        "on-secondary-fixed": "#1b1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-highest": "#e2e2e2",
+                        "inverse-primary": "#c6c6c6",
+                        "primary-fixed": "#5e5e5e",
+                        "on-tertiary-container": "#ffffff",
+                        "tertiary-container": "#747474",
+                        "surface": "#f9f9f9",
+                        "on-primary": "#e2e2e2",
+                        "surface-tint": "#5e5e5e",
+                        "on-tertiary-fixed": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "tertiary": "#3b3b3b",
+                        "surface-dim": "#dadada",
+                        "secondary": "#5f5e5e",
+                        "surface-container": "#eeeeee",
+                        "surface-variant": "#e2e2e2",
+                        "secondary-fixed-dim": "#adabaa",
+                        "primary-container": "#3b3b3b",
+                        "outline-variant": "#c6c6c6",
+                        "outline": "#777777",
+                        "secondary-fixed": "#c8c6c5",
+                        "on-tertiary": "#e2e2e2",
+                        "on-error": "#ffffff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "display": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .time-grid-bg {
+            background-size: 100% 64px;
+            background-image: linear-gradient(to bottom, #e2e2e2 1px, transparent 1px);
+        }
+        .backdrop-blur-xl {
+            backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary selection:text-on-primary">
+<!-- TopNavBar -->
+<nav class="sticky top-0 w-full z-50 bg-surface/80 backdrop-blur-xl">
+<div class="flex justify-between items-center px-12 py-6 max-w-full mx-auto">
+<div class="text-display-sm font-black tracking-tighter text-primary">Voyage Noir</div>
+<div class="hidden md:flex items-center gap-10">
+<a class="font-display tracking-tight text-label-md text-secondary hover:text-primary transition-colors" href="#">Homepage</a>
+<a class="font-display tracking-tight text-label-md text-primary border-b-2 border-primary pb-1" href="#">My Trips</a>
+<a class="font-display tracking-tight text-label-md text-secondary hover:text-primary transition-colors" href="#">Chatbot</a>
+<a class="font-display tracking-tight text-label-md text-secondary hover:text-primary transition-colors" href="#">Social Journey</a>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile avatar" data-alt="A professional black and white portrait of a person with a serene expression, shot in high-contrast architectural lighting. The background is a minimalist grey wall, reflecting a sophisticated and expensive editorial aesthetic. The lighting is soft but dramatic, emphasizing clean lines and a modern executive feel." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0Q-4Tl_DAJU6ISps7r5BkF5dNoIvgMTiW3Rxjv5Wk84-VHVfeZJspiJ7ZiRm2z-zaskH-oLRF-TvUQehxedn_ema9kVVaMNqWkloMSGe0fkcDsiS5B3lANw34s-uvMNL9M0Mi4qVxmIp8bBvOaOBFFy_hVX_oYVtSM01x00mqEyWIXo2jMXL-F667TGbmlzT4Une7UOjN3Fd9JMeGKgEZ6mieg67PWadGE37k4rxUnf86XBfw5_wPu2MI6EKHE1r7D1xhfc8eUHY"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="min-h-screen px-12 py-8 flex flex-col md:flex-row">
+<!-- Sidebar -->
+<!-- Main TimeGrid Canvas -->
+<section class="flex-grow flex flex-col gap-8">
+<!-- Control Bar -->
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-6">
+<button class="flex items-center gap-2 px-4 py-2 bg-surface-container-highest rounded-lg text-primary font-semibold">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+<span class="text-label-md uppercase tracking-wider">October 2024</span>
+</button>
+</div>
+<!-- View Toggle -->
+<div class="flex bg-surface-container-high p-1 rounded-lg">
+<button class="px-4 py-1.5 rounded text-secondary hover:text-primary transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">format_list_bulleted</span>
+<span class="text-label-sm font-bold">LIST</span>
+</button>
+<button class="px-4 py-1.5 bg-surface-container-lowest rounded shadow-sm text-primary flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">calendar_view_day</span>
+<span class="text-label-sm font-bold">CALENDAR</span>
+</button>
+</div>
+</div>
+<!-- Calendar Container -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<!-- Days Header -->
+<div class="grid grid-cols-[80px_1fr_1fr_1fr_1fr] bg-surface-container-high/50 border-b border-outline-variant/20">
+<div class="p-6"></div>
+<div class="p-6 text-center border-l border-outline-variant/10">
+<p class="text-label-sm text-secondary uppercase tracking-widest">Mon</p>
+<p class="text-headline-sm font-black text-primary">14</p>
+</div>
+<div class="p-6 text-center border-l border-outline-variant/10">
+<p class="text-label-sm text-secondary uppercase tracking-widest">Tue</p>
+<p class="text-headline-sm font-black text-primary">15</p>
+</div>
+<div class="p-6 text-center border-l border-outline-variant/10 bg-primary/5">
+<p class="text-label-sm text-primary uppercase tracking-widest font-bold">Wed</p>
+<p class="text-headline-sm font-black text-primary">16</p>
+</div>
+<div class="p-6 text-center border-l border-outline-variant/10">
+<p class="text-label-sm text-secondary uppercase tracking-widest">Thu</p>
+<p class="text-headline-sm font-black text-primary">17</p>
+</div>
+</div>
+<!-- Scrollable Grid Area -->
+<div class="relative h-[800px] overflow-y-auto custom-scrollbar">
+<div class="grid grid-cols-[80px_1fr_1fr_1fr_1fr] relative min-h-[1536px] time-grid-bg">
+<!-- Time Column -->
+<div class="flex flex-col">
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">08:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">09:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">10:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">11:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60 font-bold text-primary">12:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">13:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">14:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">15:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">16:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">17:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">18:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">19:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">20:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">21:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">22:00</div>
+<div class="h-16 flex items-center justify-center text-label-xs text-secondary/60">23:00</div>
+</div>
+<!-- Grid Lines Vertical -->
+<div class="border-l border-outline-variant/10"></div>
+<div class="border-l border-outline-variant/10"></div>
+<div class="border-l border-outline-variant/10 bg-primary/5"></div>
+<div class="border-l border-outline-variant/10"></div>
+<!-- Activity Blocks - Absolute Positioning Logic -->
+<!-- Block: Le Jules Verne (Tuesday 12:00 - 14:00) -->
+<div class="absolute left-[calc(80px+25%)] top-[256px] w-[calc(25%-16px)] h-[128px] mx-2 p-4 bg-primary text-on-primary rounded-lg shadow-xl z-20 flex flex-col justify-between group transition-all hover:scale-[1.02]">
+<div>
+<p class="text-label-sm font-bold opacity-60 uppercase tracking-tighter">12:30 — 14:30</p>
+<h3 class="text-label-md font-bold leading-tight">Le Jules Verne</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">restaurant</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Lunch Reservation</span>
+</div>
+</div>
+<!-- Block: The Louvre (Wednesday 10:00 - 13:00) -->
+<div class="absolute left-[calc(80px+50%)] top-[128px] w-[calc(25%-16px)] h-[192px] mx-2 p-4 bg-primary-container text-on-primary-container rounded-lg shadow-lg z-20 flex flex-col justify-between transition-all hover:scale-[1.02]">
+<div>
+<p class="text-label-sm font-bold opacity-60 uppercase tracking-tighter">10:00 — 13:00</p>
+<h3 class="text-label-md font-bold leading-tight">The Louvre Museum</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">museum</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Private Gallery Tour</span>
+</div>
+</div>
+<!-- Block: Seine Cruise (Wednesday 19:00 - 21:00) -->
+<div class="absolute left-[calc(80px+50%)] top-[704px] w-[calc(25%-16px)] h-[128px] mx-2 p-4 border border-primary bg-surface-container-lowest text-primary rounded-lg z-20 flex flex-col justify-between transition-all hover:bg-primary hover:text-on-primary">
+<div>
+<p class="text-label-sm font-bold text-secondary uppercase tracking-tighter">19:00 — 21:00</p>
+<h3 class="text-label-md font-bold leading-tight">Bateaux Mouches Cruise</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">directions_boat</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Sunset Evening</span>
+</div>
+</div>
+<!-- Block: Jazz in Saint-Germain (Thursday 21:00 - 23:00) -->
+<div class="absolute left-[calc(80px+75%)] top-[832px] w-[calc(25%-16px)] h-[128px] mx-2 p-4 bg-tertiary text-on-tertiary rounded-lg shadow-lg z-20 flex flex-col justify-between transition-all hover:scale-[1.02]">
+<div>
+<p class="text-label-sm font-bold opacity-60 uppercase tracking-tighter">21:00 — 23:00</p>
+<h3 class="text-label-md font-bold leading-tight">Jazz Club Etoile</h3>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px]">music_note</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">Nightlife</span>
+</div>
+</div>
+<!-- Current Time Indicator -->
+<div class="absolute w-full top-[384px] h-px bg-error z-30 pointer-events-none">
+<div class="absolute left-[80px] -translate-y-1/2 w-2 h-2 rounded-full bg-error"></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-20 bg-primary text-on-primary">
+<div class="flex flex-col md:flex-row justify-between items-center px-12 gap-8 w-full">
+<div class="text-headline-sm font-bold">Voyage Noir</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-body text-body-sm tracking-wide text-on-primary/60 hover:text-on-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-body text-body-sm tracking-wide text-on-primary/60 hover:text-on-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-body text-body-sm tracking-wide text-on-primary/60 hover:text-on-primary transition-colors" href="#">Contact</a>
+<a class="font-body text-body-sm tracking-wide text-on-primary/60 hover:text-on-primary transition-colors" href="#">Press</a>
+</div>
+<p class="font-body text-body-sm tracking-wide opacity-60 text-center md:text-right">© 2024 Voyage Noir. The Monochrome Architect. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AETHER | DISCOVER THE EXTRAORDINARY</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body {
+            background-color: #fbf9f9;
+            scroll-snap-type: y mandatory;
+            overflow-y: scroll;
+            height: 100vh;
+        }
+        section {
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(24px);
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .text-shadow-light {
+            text-shadow: 0 4px 8px rgba(255,255,255,0.9);
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c8c6c5;
+            border-radius: 10px;
+        }
+
+        /* Entrance Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+        }
+
+        section:target .animate-on-scroll,
+        .is-visible .animate-on-scroll {
+            animation: fadeInUp 1s ease forwards;
+        }
+
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.4s; }
+        .delay-3 { animation-delay: 0.6s; }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#fbf9f9",
+                        "tertiary": "#000000",
+                        "outline": "#747878",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#303031",
+                        "tertiary-container": "#1a1c1c",
+                        "on-tertiary-container": "#838484",
+                        "on-error": "#ffffff",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-bright": "#fbf9f9",
+                        "on-background": "#1b1c1c",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a",
+                        "on-primary-container": "#858383",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed-variant": "#454747",
+                        "surface-dim": "#dbdad9",
+                        "inverse-on-surface": "#f2f0f0",
+                        "on-surface": "#1b1c1c",
+                        "surface-container-high": "#e9e8e7",
+                        "primary-fixed-dim": "#c8c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "outline-variant": "#c4c7c7",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#474646",
+                        "error-container": "#ffdad6",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-variant": "#e3e2e2",
+                        "primary": "#000000",
+                        "secondary": "#5d5f5f",
+                        "surface": "#fbf9f9",
+                        "on-surface-variant": "#444748",
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-xl": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "display-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background antialiased font-body-md" data-mode="connect">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 flex justify-between items-center px-12 h-24 bg-white/60 backdrop-blur-md border-b border-black/5">
+<div class="text-2xl font-extrabold tracking-[0.5em] text-primary">AETHER</div>
+<nav class="hidden lg:flex items-center gap-12">
+<a class="font-['Plus_Jakarta_Sans'] tracking-[0.25em] text-[10px] font-bold uppercase text-primary border-b-2 border-primary pb-1 transition-all" href="#">HOMEPAGE</a>
+<a class="font-['Plus_Jakarta_Sans'] tracking-[0.25em] text-[10px] font-bold uppercase text-on-surface-variant hover:text-primary transition-all" href="#">MY TRIPS</a>
+<a class="font-['Plus_Jakarta_Sans'] tracking-[0.25em] text-[10px] font-bold uppercase text-on-surface-variant hover:text-primary transition-all" href="#">CHATBOT</a>
+<a class="font-['Plus_Jakarta_Sans'] tracking-[0.25em] text-[10px] font-bold uppercase text-on-surface-variant hover:text-primary transition-all" href="#">SOCIAL JOURNEY</a>
+</nav>
+<div class="flex items-center gap-8">
+<button class="material-symbols-outlined text-primary p-2 hover:bg-black/5 rounded-full transition-all">account_circle</button>
+<button class="font-['Plus_Jakarta_Sans'] tracking-[0.2em] text-[10px] font-bold uppercase text-white bg-primary px-6 py-2.5 hover:bg-secondary transition-all">LOGIN</button>
+</div>
+</header>
+<main class="w-full">
+<!-- Section 1: Hero -->
+<section class="w-full flex flex-col items-center justify-center" id="hero">
+<div class="absolute inset-0 -z-10">
+<img alt="Stunning tropical turquoise waters with white sand beach and lush greenery from an aerial perspective" class="w-full h-full object-cover brightness-[0.95]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRNqrlfTUwaEcRMRBQPvAX429aI_L9KKIfWYjCjQ93ZWTL-doXEbppgtRp9JwTmChsiIkAgKj625Hlybw7DAvhIoQCEzyy0Kkt3idL4Uw0QAFGLBVBIQQ5QA1gsKfENOQkZ4yDf4yDb8tp3fz3Fzjghb1QSUyeW5zzzIXhTL9uxeSRusrEajXD0suDS7NEMOu5Fv3CAJ7yy2R1LnRpSQm4CB-Fh5UOwNcrOmCttIxmFuO5_tgrnEGSFRtNKsMMjz2UNYZR2fcwV4w"/>
+<div class="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-background/40"></div>
+</div>
+<div class="text-center px-6 max-w-7xl z-10 flex flex-col items-center">
+<span class="animate-on-scroll font-['Plus_Jakarta_Sans'] text-primary tracking-[0.8em] text-[14px] uppercase mb-12 block font-extrabold opacity-90">UNFORGETTABLE JOURNEYS AWAIT</span>
+<h1 class="animate-on-scroll delay-1 font-display-xl text-primary mb-12 tracking-[-0.05em] leading-[0.9] text-shadow-light uppercase font-black text-6xl md:text-7xl lg:text-[90px]">THE WORLD IS<br/>YOURS TO EXPLORE</h1>
+<div class="animate-on-scroll delay-2 glass-panel w-full max-w-2xl h-16 flex items-center px-8 rounded-full mb-12 group focus-within:ring-2 focus-within:ring-primary/10 transition-all shadow-xl">
+<span class="material-symbols-outlined text-primary/60 mr-4 group-focus-within:text-primary transition-colors">search</span>
+<input class="bg-transparent border-none outline-none text-primary w-full placeholder:text-on-surface-variant/50 font-medium tracking-wide focus:ring-0 text-lg" placeholder="Where do you want to go?" type="text"/>
+<button class="text-primary/60 hover:text-primary transition-colors px-2">
+<span class="material-symbols-outlined text-2xl">tune</span>
+</button>
+</div>
+<div class="animate-on-scroll delay-3 flex flex-col sm:flex-row gap-5 justify-center">
+<button class="bg-primary text-on-primary px-14 py-4 font-bold tracking-[0.2em] uppercase text-[10px] hover:bg-secondary transition-all shadow-lg">Start Planning</button>
+<button class="bg-white/80 border border-black/10 text-primary px-14 py-4 font-bold tracking-[0.2em] uppercase text-[10px] hover:bg-white transition-all backdrop-blur-md shadow-lg">CHAT WITH PERRY</button>
+</div>
+</div>
+<div class="absolute bottom-12 flex flex-col items-center gap-3">
+<span class="text-[9px] uppercase tracking-[0.5em] text-primary/40 font-bold">Discover More</span>
+<span class="material-symbols-outlined text-primary/40 animate-bounce text-xl">expand_more</span>
+</div>
+</section>
+<!-- Section 2: Destinations (White BG) -->
+<section class="w-full bg-white flex flex-col justify-center py-24" id="destinations">
+<div class="max-w-7xl mx-auto px-12 w-full">
+<div class="animate-on-scroll flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
+<div>
+<span class="text-primary text-[10px] font-bold tracking-[0.5em] uppercase mb-4 block opacity-40">COLLECTIONS</span>
+<h2 class="font-headline-lg text-primary leading-tight">VIBRANT<br/>ESCAPES</h2>
+</div>
+<p class="text-on-surface-variant max-w-sm font-medium text-[15px] leading-relaxed">
+                        Hand-selected experiences that combine luxury with the soul of the world's most beautiful landscapes.
+                    </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Destination 1 -->
+<div class="animate-on-scroll delay-1 group relative aspect-[3/4] overflow-hidden cursor-pointer rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Amalfi Coast view" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxRWYk0UL2FfhgWMILYksaDjH_OXROCvC39eTGhBkaBS0di7fGqFcOXBECxAHDqeSufpUvDKjkmby-Tw7D9l95dERlR1LhXsUZrQgXTQbSDBq8KLt7yMxu9iUrPE61c9pghtS2Es5Q0wgLoo9iSstnrqMk3enUXMr8qcfKd1DCu5SGJAvrscmuIeWVV_WETwSLmYRwj9X_DjBa4h695VcGJOSy8-OYeeVOCwpq95VymNuBvrZLTV_ZpUExHDQT788Y4pn4ASQAGWQ"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-10 flex flex-col justify-end">
+<span class="text-white/80 text-[9px] font-bold tracking-[0.4em] uppercase mb-2">ITALY</span>
+<h3 class="text-white font-headline-md mb-3 tracking-tight">POSITANO GOLD</h3>
+<div class="h-1 w-0 group-hover:w-16 bg-white transition-all duration-500 mb-4 rounded-full"></div>
+<p class="text-white/90 text-[14px] font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">Cliffside elegance overlooking the shimmering Tyrrhenian Sea.</p>
+</div>
+</div>
+<!-- Destination 2 -->
+<div class="animate-on-scroll delay-2 group relative aspect-[3/4] overflow-hidden cursor-pointer rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Bali scenery" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1eJkoNCHBCyrXNHPe-Q51ZG_zqo5Bbplz_Z1PNBs5jPko-uIZSy5P11CCyJKtBUJQmph82yIXNQO3gZq4gmyOSNMKmlvhCILeZ_bs8Ai26GOjl8_rtpzfDAinyxaZmU1hp7Jgh4OGeKAPsY_jx5jvCfXJJoHGL50woreIfTUossNZYMUuF1XVuJAJBA1yIKxMVSB2rdZU1EtKDoPgOa4I9L1okz19H_Cli6RUYEHcqCRiqc2BaO9HDjvncPU-dfI5n1ZTuouj6OE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-10 flex flex-col justify-end">
+<span class="text-white/80 text-[9px] font-bold tracking-[0.4em] uppercase mb-2">INDONESIA</span>
+<h3 class="text-white font-headline-md mb-3 tracking-tight">UBUD RITUALS</h3>
+<div class="h-1 w-0 group-hover:w-16 bg-white transition-all duration-500 mb-4 rounded-full"></div>
+<p class="text-white/90 text-[14px] font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">Spiritual sanctuary nestled within verdant jungle canopies.</p>
+</div>
+</div>
+<!-- Destination 3 -->
+<div class="animate-on-scroll delay-3 group relative aspect-[3/4] overflow-hidden cursor-pointer rounded-xl shadow-lg hover:shadow-2xl transition-all duration-500">
+<img alt="Santorini blue domes" class="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-oxPh2pAR_FmMQ-3n62IvrgdosHvBK-Fg2M8E8hG0eFI9vQNhVcvnHsFgs0EvXS1kl3NgEiZgxt-_KdxG-OO2Oxot3q4M3AIEpurLyDqJNvRS_v_7jh00pxa_WIbOhTmzES-QTs-e7rVKpeTvvAAEF2Ax7-hiWj7uy0F_UYiJuYCwcqb381y0AuVeYvh0a6FlM0O9QFwRUbcpwt4WXFkXNf-IhS-ouLKWAl5GS6ZoRDH0Z-30UAWp4PBfcMC3ouNB1QNB9KGjT6I"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent p-10 flex flex-col justify-end">
+<span class="text-white/80 text-[9px] font-bold tracking-[0.4em] uppercase mb-2">GREECE</span>
+<h3 class="text-white font-headline-md mb-3 tracking-tight">OIA HORIZON</h3>
+<div class="h-1 w-0 group-hover:w-16 bg-white transition-all duration-500 mb-4 rounded-full"></div>
+<p class="text-white/90 text-[14px] font-medium transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">Sun-drenched white-washed architecture meet deep caldera blues.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: The Journal (Light Gray BG) -->
+<section class="w-full bg-surface-container-low flex flex-col justify-center py-24 border-t border-black/5" id="journal">
+<div class="max-w-7xl mx-auto px-12 w-full">
+<div class="animate-on-scroll mb-16">
+<span class="text-primary text-[10px] font-bold tracking-[0.6em] uppercase mb-4 block opacity-40">TRAVEL INSIGHTS</span>
+<h2 class="font-headline-lg text-primary tracking-tight">THE ART OF<br/>EXPLORATION</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+<!-- Featured Post -->
+<div class="animate-on-scroll delay-1 space-y-8 group cursor-pointer">
+<div class="aspect-[16/9] overflow-hidden rounded-xl shadow-lg">
+<img alt="Luxury travel scene" class="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2uCDmcheEMa3HWvjy5_trp4FqGXM9cB_-vFQyh8z-lfpVfdCg5Nlmfs6GWJvmZnTwV5O5IsX_bPgqFvh0Lkt6dsCHsJFqoBhFZy2BaKVftk0V2FNAibhaKWoh6GhfFhmApPJ83atkNrmgJTmmaq70WKSyOthEjv_1Ql8WPPvYyODYiCPIYhANoaj8DnbB7YauHKOTuVSeLkK0RN4Hg07uhkSN41ptksj1qajZKF_lNjIVVxCCsPhldu97M7q1xgGn3STRQU7cznY"/>
+</div>
+<div class="space-y-4">
+<span class="text-on-surface-variant text-[9px] uppercase tracking-[0.4em] font-bold">CULTURE / AUGUST 2024</span>
+<h3 class="text-primary font-headline-md leading-[1.2] group-hover:text-secondary transition-colors tracking-tight">THE HIDDEN HARMONY: FINDING SERENITY IN BUSY STREETS</h3>
+<p class="text-on-surface-variant font-medium leading-relaxed max-w-lg">A guide to uncovering quiet, authentic pockets within the world's most vibrant metropolitan hubs.</p>
+<a class="inline-flex items-center gap-4 text-primary text-[10px] font-bold tracking-[0.3em] uppercase group-hover:gap-8 transition-all" href="#">Read Article <span class="material-symbols-outlined text-sm">trending_flat</span></a>
+</div>
+</div>
+<!-- Sidebar Posts -->
+<div class="animate-on-scroll delay-2 space-y-10">
+<div class="flex gap-8 group cursor-pointer border-b border-black/5 pb-10 hover:border-black/20 transition-colors">
+<div class="w-32 h-32 shrink-0 overflow-hidden rounded-lg shadow-sm">
+<img alt="Local cuisine" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAj59WoJCs6i0VEp3Qh2FIVW3JMIr7cQtp55RrFeGg2L8SC7EyAbedlPR-9GvuY8HHFlk4VQAPNQnDJSOK1CyOz-8P9W2hTJzGr8aiT0i3CQTPyu5G0_Uag_CAVh8Vn-okTJIIAY6Es9aBvJtiZRpv07kcYjOpCao2tken0CCUI0_ivYgcNGJ23Z78EnteAQVe9VL5P6x8xQVgNrGeYBeJm_pDJf_rnQblMsreGOxg9k-QW2TDXHb85dNqved2aZkB3eatOt1T8E5E"/>
+</div>
+<div class="space-y-2 pt-1">
+<span class="text-on-surface-variant text-[9px] uppercase tracking-[0.3em] font-bold">GASTRONOMY / 10 MIN</span>
+<h4 class="text-primary text-lg font-bold tracking-tight group-hover:text-secondary transition-colors leading-tight">TASTING TRADITION</h4>
+<p class="text-on-surface-variant text-sm font-medium line-clamp-2 leading-relaxed">The evolution of regional recipes across the Mediterranean coast.</p>
+</div>
+</div>
+<div class="flex gap-8 group cursor-pointer border-b border-black/5 pb-10 hover:border-black/20 transition-colors">
+<div class="w-32 h-32 shrink-0 overflow-hidden rounded-lg shadow-sm">
+<img alt="Modern resort" class="w-full h-full object-cover group-hover:scale-110 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCeli0YPhNs_7-yVFHq8Wq4JJHXOLoCr15Fk_YisRDZcYyThT_uKMTAJJASNLyXuAss-MuVjKwxcDmRVftM4ZY87bkjVA2sMDbkfqbKmvQ0W4CxUMxzCuZX8t_VgQrjUtwW-D-08TLgOudoPWBJ7sFIZQD9DgL_Xq9Dl1Z37yTlX1E_fsXL8p6hjs4WI8p0xnj-RCeWinaXt0ldKs4n5QQiLJficVRtbUHbjHmkTxOb36bWovj8djWVG3Pe7LCeDgMSk0qZLIjQbY8"/>
+</div>
+<div class="space-y-2 pt-1">
+<span class="text-on-surface-variant text-[9px] uppercase tracking-[0.3em] font-bold">LIFESTYLE / 15 MIN</span>
+<h4 class="text-primary text-lg font-bold tracking-tight group-hover:text-secondary transition-colors leading-tight">THE NEW LUXURY</h4>
+<p class="text-on-surface-variant text-sm font-medium line-clamp-2 leading-relaxed">Why the modern traveler values connection over opulence.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Membership (White BG) -->
+<section class="w-full bg-white flex flex-col items-center justify-center py-24 border-t border-black/5" id="membership">
+<div class="max-w-7xl mx-auto px-12 w-full grid grid-cols-1 md:grid-cols-2 gap-20 items-center">
+<div class="animate-on-scroll space-y-12">
+<div class="space-y-6">
+<span class="text-primary text-[10px] font-bold tracking-[0.6em] uppercase opacity-40">AETHER PRIVILEGE</span>
+<h2 class="font-headline-lg text-primary tracking-tight leading-[1.1] uppercase">UNLIMITED<br/>HORIZONS</h2>
+</div>
+<p class="text-[17px] text-on-surface-variant max-w-md font-medium leading-[1.7] tracking-wide">
+                        Join an elite circle of global explorers. Membership unlocks a seamless world of priority access, bespoke itineraries, and private transport across six continents.
+                    </p>
+<div class="grid grid-cols-2 gap-6">
+<div class="p-8 border border-black/5 rounded-xl hover:border-primary/20 transition-all cursor-pointer bg-black/[0.02] group shadow-sm">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary mb-6 scale-150 block transition-transform">star</span>
+<h3 class="font-bold text-primary text-[10px] uppercase tracking-[0.4em]">Elite Tier</h3>
+</div>
+<div class="p-8 border border-black/5 rounded-xl hover:border-primary/20 transition-all cursor-pointer bg-black/[0.02] group shadow-sm">
+<span class="material-symbols-outlined text-primary/40 group-hover:text-primary mb-6 scale-150 block transition-transform">flight_takeoff</span>
+<h3 class="font-bold text-primary text-[10px] uppercase tracking-[0.4em]">Fast Track</h3>
+</div>
+</div>
+<button class="bg-primary text-on-primary px-16 py-5 font-bold text-[10px] uppercase tracking-[0.4em] hover:bg-secondary transition-all shadow-xl">Apply for Membership</button>
+</div>
+<div class="animate-on-scroll delay-2 relative aspect-square group overflow-hidden rounded-2xl shadow-2xl">
+<img alt="Beautiful sunlit travel scene with a person overlooking a vibrant mountain lake" class="w-full h-full object-cover transition-transform duration-[2.5s] group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgFybabTOen9ayDMv3s68UbRYr_9NkVog20Wa01FXOsCGRqb08cCWPnNnWZ3F9p9XUMYO_ObYJq9-5484-k2jFg2h3Lth1rJMh3NZEVcRF5KgEof2fyXS0VPNs04iDNxcoIaxGNqrMRprawMF5NxifH-0R_xyR1I-2xHL9dZc7GHGkUP_IggHkSaYmtYrg0JoavTPBQzLMEj5jbG78eP8C5TgXUkC1CHK_GRlCV1OwNMhqXMLWatziR6eFFoc1ZYfbzVTQJ_QOgww"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent flex flex-col justify-end p-12">
+<p class="text-white font-bold text-[11px] tracking-[0.5em] uppercase mb-4">THE PASS</p>
+<p class="text-white text-[13px] font-medium uppercase tracking-[0.25em] leading-relaxed">Your passport to a world without boundaries.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer (Dark Theme) -->
+<footer class="w-full bg-[#1b1c1c] text-[#f2f0f0] flex flex-col items-center justify-between py-24 border-t border-white/5" id="footer">
+<div class="max-w-7xl mx-auto px-12 w-full grid grid-cols-2 md:grid-cols-4 gap-24 pt-12">
+<div class="col-span-2 space-y-10">
+<div class="text-3xl font-extrabold tracking-[0.5em] text-white">AETHER</div>
+<p class="text-white/60 text-[12px] max-w-sm font-medium leading-relaxed uppercase tracking-[0.25em]">Crafting the future of global travel through inspiration and elegance. Est 2024.</p>
+</div>
+<div class="space-y-8">
+<h4 class="text-white text-[10px] font-bold tracking-[0.4em] uppercase">Services</h4>
+<ul class="space-y-5 text-[10px] uppercase tracking-[0.3em] text-white/60 font-bold">
+<li><a class="hover:text-white transition-colors" href="#">Luxury Stays</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Private Air</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Guided Expeditions</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Concierge</a></li>
+</ul>
+</div>
+<div class="space-y-8">
+<h4 class="text-white text-[10px] font-bold tracking-[0.4em] uppercase">Explore</h4>
+<ul class="space-y-5 text-[10px] uppercase tracking-[0.3em] text-white/60 font-bold">
+<li><a class="hover:text-white transition-colors" href="#">The Journal</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Membership</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Destinations</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Our Story</a></li>
+</ul>
+</div>
+</div>
+<div class="w-full px-12 mt-20">
+<div class="w-full h-px bg-white/10 mb-16"></div>
+<div class="flex flex-col md:flex-row justify-between items-center gap-10">
+<p class="text-[9px] tracking-[0.5em] uppercase text-white/40 font-bold">AETHER TRAVEL GROUP © 2024. ALL RIGHTS RESERVED.</p>
+<div class="flex gap-12">
+<a class="text-white/40 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">public</span></a>
+<a class="text-white/40 hover:text-white transition-colors" href="#"><span class="material-symbols-outlined text-lg">share</span></a>
+</div>
+</div>
+</div>
+</footer>
+</main>
+<!-- Floating Concierge -->
+<div class="fixed bottom-12 right-12 z-50">
+<button class="bg-primary text-white w-16 h-16 flex items-center justify-center rounded-full shadow-2xl hover:scale-110 active:scale-95 transition-all">
+<span class="material-symbols-outlined">support_agent</span>
+</button>
+</div>
+<script>
+        // Intersection Observer to trigger entrance animations
+        const observerOptions = {
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section, footer').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body></html>
