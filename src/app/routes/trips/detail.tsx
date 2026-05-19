@@ -21,6 +21,9 @@ import {
   buildAnchorPlacePoint,
   resolveRecommendAnchorPlaceId,
 } from '@/features/trips/utils/resolve-trip-day-anchor'
+import { useAuthStore } from '@/features/auth/store/auth.store'
+import { createOrganicTraceId, trackBehavior } from '@/features/tracking/api/tracking.api'
+import { BehaviorActionType } from '@/features/tracking/types/tracking.types'
 
 interface DraftTripItem {
   id: string
@@ -78,6 +81,7 @@ function routeOverviewTabLabel(days: TripDay[], dayIndex: number): string {
 
 export default function TripDetailRoute() {
   const { id } = useParams()
+  const userId = useAuthStore((s) => s.user?.id)
   const trip = useTripDetail(id)
   const addDay = useAddTripDay(id ?? '')
   const deleteDay = useDeleteTripDay(id ?? '')
@@ -87,8 +91,12 @@ export default function TripDetailRoute() {
   const [selectedDayId, setSelectedDayId] = useState('')
   const [newDayDate, setNewDayDate] = useState('')
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
-  /** Discover anchor: prefer the last place successfully added while editing this trip. */
-  const [discoverLastAddedPlaceId, setDiscoverLastAddedPlaceId] = useState<string | null>(null)
+  /** Last place added via Discover — scoped to the day it was added (does not override other days). */
+  const [discoverLastAdded, setDiscoverLastAdded] = useState<{
+    dayId: string
+    placeId: string
+  } | null>(null)
+  const [discoverAddError, setDiscoverAddError] = useState<string | null>(null)
   const [draftDays, setDraftDays] = useState<DraftTripDay[]>([])
   const [draggingItemId, setDraggingItemId] = useState<string | null>(null)
   const [viewMode, setViewMode] = useState<'list' | 'calendar'>('list')
@@ -110,16 +118,6 @@ export default function TripDetailRoute() {
     [draftDays, effectiveDayIdForAnchor],
   )
 
-  const firstTripPlaceId = useMemo(() => {
-    const sortedDays = [...draftDays].sort((a, b) => a.dayIndex - b.dayIndex)
-    for (const d of sortedDays) {
-      const items = [...d.items].sort((a, b) => a.sortOrder - b.sortOrder)
-      const first = items[0]
-      if (first?.placeId) return first.placeId
-    }
-    return null
-  }, [draftDays])
-
   const itineraryPlaceIds = useMemo(
     () =>
       new Set(draftDays.flatMap((d) => d.items.map((i) => i.placeId)).filter(Boolean)),
@@ -128,17 +126,18 @@ export default function TripDetailRoute() {
 
   const effectiveRecommendAnchorPlaceId = useMemo(() => {
     if (
-      discoverLastAddedPlaceId &&
-      itineraryPlaceIds.has(discoverLastAddedPlaceId)
+      discoverLastAdded &&
+      discoverLastAdded.dayId === effectiveDayIdForAnchor &&
+      itineraryPlaceIds.has(discoverLastAdded.placeId)
     ) {
-      return discoverLastAddedPlaceId
+      return discoverLastAdded.placeId
     }
-    return recommendAnchor.placeId ?? firstTripPlaceId
+    return recommendAnchor.placeId
   }, [
-    discoverLastAddedPlaceId,
+    discoverLastAdded,
+    effectiveDayIdForAnchor,
     itineraryPlaceIds,
     recommendAnchor.placeId,
-    firstTripPlaceId,
   ])
 
   const placeIds = useMemo(() => {
@@ -218,11 +217,11 @@ export default function TripDetailRoute() {
     if (!pid) return 'Using average position of your stops.'
     const name = placeMetaMap.get(pid)?.name ?? `Place ${pid.slice(0, 8)}…`
     if (
-      discoverLastAddedPlaceId &&
-      itineraryPlaceIds.has(discoverLastAddedPlaceId) &&
-      pid === discoverLastAddedPlaceId
+      discoverLastAdded &&
+      discoverLastAdded.dayId === effectiveDayIdForAnchor &&
+      pid === discoverLastAdded.placeId
     ) {
-      return `${name} — most recently added stop`
+      return `${name} — most recently added on this day`
     }
     if (recommendAnchor.placeId === pid && recommendAnchor.source === 'bottom_item') {
       return `${name} — last stop on selected day`
@@ -236,8 +235,8 @@ export default function TripDetailRoute() {
     draftDays.length,
     effectiveRecommendAnchorPlaceId,
     placeMetaMap,
-    discoverLastAddedPlaceId,
-    itineraryPlaceIds,
+    discoverLastAdded,
+    effectiveDayIdForAnchor,
     recommendAnchor.placeId,
     recommendAnchor.source,
   ])
@@ -245,8 +244,16 @@ export default function TripDetailRoute() {
   const targetDayId = selectedDayId || draftDays[0]?.id || ''
 
   useEffect(() => {
-    if (totalItems === 0) setDiscoverLastAddedPlaceId(null)
+    if (totalItems === 0) setDiscoverLastAdded(null)
   }, [totalItems])
+
+  useEffect(() => {
+    if (!draftDays.length) return
+    setSelectedDayId((prev) => {
+      if (prev && draftDays.some((d) => d.id === prev)) return prev
+      return draftDays[0]?.id ?? ''
+    })
+  }, [draftDays])
 
   useEffect(() => {
     if (!trip.data) return
@@ -646,7 +653,20 @@ export default function TripDetailRoute() {
                             setDraggingItemId(null)
                           }}
                           onDeleteDay={() => deleteDay.mutate(day.id)}
-                          onDeleteItem={(itemId) => deleteItem.mutate({ dayId: day.id, itemId })}
+                          onDeleteItem={(itemId) => {
+                            const removed = day.items.find((i) => i.id === itemId)
+                            if (userId && removed?.placeId) {
+                              trackBehavior({
+                                jobType: 'LOG_ACTION',
+                                trace_id: createOrganicTraceId('trip_detail'),
+                                user_id: userId,
+                                place_id: removed.placeId,
+                                action_type: BehaviorActionType.REMOVE_FROM_TRIP,
+                                event_source: 'trip_detail',
+                              })
+                            }
+                            deleteItem.mutate({ dayId: day.id, itemId })
+                          }}
                         />
                       ))}
                     </div>
@@ -836,7 +856,21 @@ export default function TripDetailRoute() {
                   const dayId = selectedDayId || draftDays[0]?.id
                   if (!dayId) return
                   if (!id) return
+                  setDiscoverAddError(null)
                   void (async () => {
+                    const formatDiscoverAddError = (err: unknown): string => {
+                      if (err && typeof err === 'object' && 'response' in err) {
+                        const msg = (err as { response?: { data?: { message?: unknown } } }).response
+                          ?.data?.message
+                        if (typeof msg === 'string' && msg.trim()) return formatTripApiUserMessage(msg)
+                      }
+                      if (err instanceof Error) {
+                        if (err.message.includes('place_destination_mismatch')) {
+                          return formatTripApiUserMessage('place_destination_mismatch')
+                        }
+                      }
+                      return 'Could not add place to itinerary.'
+                    }
                     const isOverlapError = (err: unknown): boolean => {
                       if (!err || typeof err !== 'object') return false
                       const ax = err as {
@@ -872,11 +906,12 @@ export default function TripDetailRoute() {
                             endTime: minutesToHhmm(end),
                           },
                         })
-                        setDiscoverLastAddedPlaceId(pid)
+                        setDiscoverLastAdded({ dayId, placeId: pid })
                         return
                       } catch (error) {
                         if (!isOverlapError(error) || attempt === 5) {
-                          throw error
+                          setDiscoverAddError(formatDiscoverAddError(error))
+                          return
                         }
                       }
                     }
@@ -884,6 +919,11 @@ export default function TripDetailRoute() {
                 }}
                 suggestAddPending={addItem.isPending}
               />
+              {discoverAddError ? (
+                <div className="px-6 pb-4 shrink-0">
+                  <Alert variant="error" message={discoverAddError} />
+                </div>
+              ) : null}
             </aside>
           </>
         )}

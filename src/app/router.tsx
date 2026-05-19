@@ -19,6 +19,7 @@ import PublicProfileRoute from './routes/users/public-profile'
 import PlacesSearchRoute from './routes/places/search'
 import PlaceDetailRoute from './routes/places/detail'
 import MyPlacesRoute from './routes/places/my-places'
+import FavouritePlacesRoute from './routes/places/favourite-places'
 import TripsRoute from './routes/trips'
 import TripDetailRoute from './routes/trips/detail'
 
@@ -54,6 +55,7 @@ export const router = createBrowserRouter([
       { path: '/places', element: <PlacesSearchRoute /> },
       { path: '/places/:id', element: <PlaceDetailRoute /> },
       { path: '/my-places', element: <MyPlacesRoute /> },
+      { path: '/account/favourite-places', element: <FavouritePlacesRoute /> },
 
       // ─── Admin only ─────────────────────────────────────────────────────
       {

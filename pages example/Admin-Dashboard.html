@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelAdmin - Executive Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-secondary-fixed": "#002113",
+                        "secondary-fixed-dim": "#4edea3",
+                        "on-primary-fixed": "#002117",
+                        "on-error": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary-fixed": "#b0f0d6",
+                        "outline": "#707974",
+                        "primary-fixed-dim": "#95d3ba",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#95d3ba",
+                        "on-secondary-fixed-variant": "#005236",
+                        "tertiary-fixed-dim": "#c6c6c6",
+                        "surface-container-high": "#e7e8e9",
+                        "on-tertiary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f0f1f2",
+                        "outline-variant": "#bfc9c3",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-low": "#f3f4f5",
+                        "secondary-fixed": "#6ffbbe",
+                        "on-surface": "#191c1d",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#064e3b",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#0b513d",
+                        "on-secondary-container": "#00714d",
+                        "primary": "#003527",
+                        "surface": "#f8f9fa",
+                        "background": "#f8f9fa",
+                        "surface-variant": "#e1e3e4",
+                        "surface-tint": "#2b6954",
+                        "tertiary-container": "#444444",
+                        "on-secondary": "#ffffff",
+                        "on-surface-variant": "#404944",
+                        "surface-dim": "#d9dadb",
+                        "tertiary-fixed": "#e2e2e2",
+                        "surface-bright": "#f8f9fa",
+                        "tertiary": "#2e2e2e",
+                        "on-tertiary-fixed-variant": "#474747",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary-container": "#80bea6",
+                        "on-tertiary-container": "#b1b1b1",
+                        "on-tertiary-fixed": "#1b1b1b",
+                        "secondary-container": "#6cf8bb",
+                        "secondary": "#006c49"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-padding": "32px",
+                        "xl": "40px",
+                        "unit": "4px",
+                        "lg": "24px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "20px",
+                        "sm": "8px"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Plus Jakarta Sans"],
+                        "body-sm": ["Plus Jakarta Sans"],
+                        "body-base": ["Plus Jakarta Sans"],
+                        "title-sm": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "data-tabular": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["11px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                        "body-sm": ["13px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-base": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "title-sm": ["18px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["36px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "data-tabular": ["13px", {"lineHeight": "1.2", "fontWeight": "500"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { background-color: #F9FAFB; }
+    </style>
+</head>
+<body class="font-body-base text-on-surface">
+<!-- SideNavBar Component -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-50 bg-[#064E3B] dark:bg-slate-950 border-r border-white/10 flex flex-col py-6 font-['Plus_Jakarta_SANS'] text-sm tracking-tight">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded bg-emerald-400 flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="travel_explore">travel_explore</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-white uppercase tracking-wider">TravelAdmin</h1>
+<p class="text-[10px] text-emerald-400/80 font-medium">Suite v2.4</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 border-l-4 border-emerald-400 bg-emerald-400/10 text-white font-semibold transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Places</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="star_rate">star_rate</span>
+<span>Reviews</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Activity Logs</span>
+</a>
+</nav>
+<div class="px-3 mt-auto pt-6 border-t border-white/10">
+<a class="flex items-center gap-3 px-4 py-3 text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Profile Settings</span>
+</a>
+</div>
+</aside>
+<!-- TopAppBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] z-40 bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 flex justify-between items-center h-16 px-8 ml-[260px] font-['Plus_Jakarta_SANS'] text-sm font-medium">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-emerald-500 rounded-lg overflow-hidden border border-gray-200 transition-all">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined" data-icon="search">search</span>
+<input class="w-full pl-10 pr-4 py-2 border-none focus:ring-0 text-sm bg-transparent" placeholder="Search analytics..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 border-r border-gray-200 pr-6">
+<button class="text-slate-500 hover:bg-gray-50 p-2 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-emerald-500 rounded-full"></span>
+</button>
+<button class="text-slate-500 hover:bg-gray-50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="text-slate-500 hover:bg-gray-50 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="status_check">check</span>
+</button>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="font-bold text-slate-900">Admin Suite</p>
+<p class="text-xs text-emerald-600">Super Admin</p>
+</div>
+<img alt="Administrator profile thumbnail" class="w-10 h-10 rounded-full border-2 border-emerald-500/20" data-alt="A professional headshot of a corporate administrator, set against a clean, softly lit office background with hints of greenery. The image is high-contrast, professional, and follows the light-mode aesthetic of the dashboard, featuring sharp focus and a neutral color palette with emerald accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuByMCt-htd5tQJnOTzU23lUtpMexKHb-GsDZaUrMgFlSyi9d5_AYrggCc7oxXzdkm9EmJXiCe2qZ_L5LpUzI7GUTflsZnXngM_pzlD2ZZaHbinVX-45mM509AQLRNzL4keHF041zakyuixsmjbBYYyleoX1I1i219jbvFm2C1UcdP04p8yPIjyrxiWEgrcbZV4P76ahYV_2ew21lWSu-AsECvFesEiId19T65xMOgk3krRwQmT2FTsdOnfHEOE5mcbjwqCt812bNJc"/>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="ml-[260px] pt-16 min-h-screen">
+<div class="p-container-padding">
+<!-- Welcome Header -->
+<div class="mb-lg flex justify-between items-end">
+<div>
+<h2 class="font-display-lg text-display-lg text-on-background">Executive Overview</h2>
+<p class="font-body-base text-on-surface-variant">Real-time performance metrics for the Travel Platform ecosystem.</p>
+</div>
+<button class="bg-primary text-white px-md py-sm rounded-lg font-label-caps text-label-caps hover:bg-primary-container transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+                    EXPORT REPORT
+                </button>
+</div>
+<!-- Metric Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-lg">
+<div class="bg-white border border-gray-200 rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-secondary-container/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="group">group</span>
+</div>
+<span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +12%
+                        </span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Total Users</p>
+<h3 class="font-headline-md text-headline-md text-on-background">12,842</h3>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-primary-container/10 p-sm rounded-lg">
+<span class="material-symbols-outlined text-primary" data-icon="flight_takeoff">flight_takeoff</span>
+</div>
+<span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +8.4%
+                        </span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Total Trips</p>
+<h3 class="font-headline-md text-headline-md text-on-background">4,910</h3>
+</div>
+<div class="bg-white border border-gray-200 rounded-xl p-md">
+<div class="flex justify-between items-start mb-sm">
+<div class="bg-secondary-fixed-dim/20 p-sm rounded-lg">
+<span class="material-symbols-outlined text-secondary" data-icon="location_on">location_on</span>
+</div>
+<span class="text-emerald-600 bg-emerald-50 px-2 py-1 rounded text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
+                            +2%
+                        </span>
+</div>
+<p class="font-label-caps text-label-caps text-on-surface-variant uppercase mb-1">Total Places</p>
+<h3 class="font-headline-md text-headline-md text-on-background">842</h3>
+</div>
+</div>
+<!-- Central Grid -->
+<div class="grid grid-cols-12 gap-gutter">
+<!-- Left Column: Chart and Table -->
+<div class="col-span-12 lg:col-span-8 space-y-gutter">
+<!-- New User Growth Chart Placeholder -->
+<div class="bg-white border border-gray-200 rounded-xl p-lg">
+<div class="flex justify-between items-center mb-md">
+<h4 class="font-title-sm text-title-sm text-on-background">New User Growth</h4>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-xs text-on-surface-variant">Last 7 Days</span>
+</div>
+</div>
+</div>
+<div class="h-64 relative flex items-end gap-4 px-4 overflow-hidden group">
+<!-- Visual mock of a bar chart -->
+<div class="flex-1 bg-slate-100 rounded-t h-[40%] hover:bg-secondary transition-colors duration-200"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[65%] hover:bg-secondary transition-colors duration-200"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[55%] hover:bg-secondary transition-colors duration-200"></div>
+<div class="flex-1 bg-secondary rounded-t h-[85%]"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[45%] hover:bg-secondary transition-colors duration-200"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[75%] hover:bg-secondary transition-colors duration-200"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[60%] hover:bg-secondary transition-colors duration-200"></div>
+</div>
+<div class="flex justify-between mt-4 px-4 text-xs text-on-surface-variant font-label-caps">
+<span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+</div>
+</div>
+<!-- Top Performing Places Table -->
+<div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
+<div class="p-lg border-b border-gray-100 flex justify-between items-center">
+<h4 class="font-title-sm text-title-sm text-on-background">Top Performing Places</h4>
+<button class="text-secondary text-sm font-semibold hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-gray-50 border-b border-gray-100">
+<tr>
+<th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant">PLACE</th>
+<th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant">AVG RATING</th>
+<th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant">REVIEWS</th>
+<th class="px-lg py-sm font-label-caps text-label-caps text-on-surface-variant">STATUS</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100">
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-lg py-md flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+<img alt="Santorini Oia" class="w-full h-full object-cover" data-alt="A cinematic aerial view of the white-washed buildings and iconic blue-domed churches of Santorini at dusk. The sky is a gradient of deep forest green and soft emerald, casting a magical glow over the Aegean Sea. The visual style is high-contrast and sharp, emphasizing the minimalist architectural lines of the Grecian coastline." src="https://lh3.googleusercontent.com/aida/ADBb0uiEeYFVZs26ZDFTRK12jPlCW1d8GByHiaa-8x6V9mKHf96lyCuBRS2bW-ZsM60aSX_Hh9WljDdnTnZVHoakfWgKGwJ9ZFXBIQCohE4trT0mT6IG7PB4HthkcPRA6o4U5O-jocFh5877zJUdVqu1_y2X0LX9YF_s37FupzCY3qaBd7sHPYoOn6dUv8hdxeUO5k9hexunQe_6Hzb2NENkLeEmyxiRyLAcOL3evodRRhNMzMdy_HhJI0f4l1pR7qCtynZOgmD2xzVK"/>
+</div>
+<div>
+<p class="font-semibold text-slate-900">Santorini Coastline</p>
+<p class="text-xs text-on-surface-variant">Cyclades, Greece</p>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-1 text-emerald-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.9</span>
+</div>
+</td>
+<td class="px-lg py-md font-data-tabular text-data-tabular">2,104</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold uppercase tracking-wider">Trending</span>
+</td>
+</tr>
+<tr class="hover:bg-gray-50/50 transition-colors">
+<td class="px-lg py-md flex items-center gap-3">
+<div class="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 flex-shrink-0">
+<img alt="Kyoto Bamboo Forest" class="w-full h-full object-cover" data-alt="A serene path through a dense, towering bamboo forest in Kyoto, Japan, captured with a deep forest green and emerald color palette. Soft morning sunlight filters through the stalks, creating long, dramatic shadows and a sense of calm. The aesthetic is clean and modern, highlighting the stability and environmental consciousness of the destination." src="https://lh3.googleusercontent.com/aida/ADBb0ughvBnj4-1EfLPMFIRmrbGebwMTF1XCiFKd_hAc-JrC5KWEeUD5MOWtjQGu65zyBbiRpa8XimBd86t3IJNXAn0C8XtyafyR5HmXTbNiN2RqXVXPNduIPT7rSCaPAg48sOZpofpxOkwNzOXYm-m5OVUGRcnUKEAcitG0Ihg6Bw3mHqjwTQarDlgVYFYztOtjJWyKF1ZgoDBXoel9jEbytC-kvMv2moWBSlg_VGxJQ9AbHu2Mv4dxunbCMtN99wGQLPnc3F_XYJZ4uQ"/>
+</div>
+<div>
+<p class="font-semibold text-slate-900">Arashiyama Grove</p>
+<p class="text-xs text-on-surface-variant">Kyoto, Japan</p>
+</div>
+</td>
+<td class="px-lg py-md">
+<div class="flex items-center gap-1 text-emerald-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-bold">4.8</span>
+</div>
+</td>
+<td class="px-lg py-md font-data-tabular text-data-tabular">1,842</td>
+<td class="px-lg py-md">
+<span class="px-2 py-1 rounded bg-slate-100 text-slate-600 text-[10px] font-bold uppercase tracking-wider">Stable</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Right Column: System Activity Feed -->
+<div class="col-span-12 lg:col-span-4">
+<div class="bg-white border border-gray-200 rounded-xl p-lg h-full">
+<div class="flex justify-between items-center mb-lg">
+<h4 class="font-title-sm text-title-sm text-on-background">System Activity</h4>
+<span class="material-symbols-outlined text-slate-400" data-icon="more_vert">more_vert</span>
+</div>
+<div class="space-y-6 relative before:absolute before:left-4 before:top-2 before:bottom-2 before:w-[1px] before:bg-gray-100">
+<!-- Activity Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="person_add">person_add</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-background">New user registered</p>
+<p class="text-xs text-on-surface-variant mb-1">Marcus Thorne just joined the platform.</p>
+<span class="text-[10px] font-label-caps text-slate-400 uppercase">2 mins ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="rate_review">rate_review</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-background">Review Moderation</p>
+<p class="text-xs text-on-surface-variant mb-1">New review flagged for 'The Grand Resort' requires manual check.</p>
+<span class="text-[10px] font-label-caps text-slate-400 uppercase">45 mins ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-error flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="security">security</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-error">Security Alert</p>
+<p class="text-xs text-on-surface-variant mb-1">Multiple failed login attempts from IP 192.168.1.42.</p>
+<span class="text-[10px] font-label-caps text-slate-400 uppercase">2 hours ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-secondary-fixed-dim/50 flex items-center justify-center text-on-secondary-fixed ring-4 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="update">update</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-background">System Update</p>
+<p class="text-xs text-on-surface-variant mb-1">Platform migration to v2.4 completed successfully.</p>
+<span class="text-[10px] font-label-caps text-slate-400 uppercase">4 hours ago</span>
+</div>
+</div>
+<!-- Activity Item -->
+<div class="relative pl-10">
+<div class="absolute left-0 top-1 w-8 h-8 rounded-full bg-emerald-500 flex items-center justify-center text-white ring-4 ring-white">
+<span class="material-symbols-outlined text-sm" data-icon="add_location">add_location</span>
+</div>
+<div>
+<p class="text-sm font-semibold text-on-background">New Place Approved</p>
+<p class="text-xs text-on-surface-variant mb-1">'Secret Lagoon' verified and live.</p>
+<span class="text-[10px] font-label-caps text-slate-400 uppercase">1 day ago</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Suppression Rule followed: FAB not rendered on specialized dashboard/details screen -->
+</body></html>

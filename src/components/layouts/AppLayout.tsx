@@ -80,6 +80,13 @@ export function AppLayout({ children }: AppLayoutProps) {
                   MY PROFILE
                 </Link>
                 <Link
+                  to="/account/favourite-places"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-3 font-label-caps text-[11px] tracking-wider text-on-surface hover:bg-surface-container transition-colors"
+                >
+                  FAVOURITE PLACES
+                </Link>
+                <Link
                   to="/account/settings"
                   onClick={() => setMenuOpen(false)}
                   className="block px-4 py-3 font-label-caps text-[11px] tracking-wider text-on-surface hover:bg-surface-container transition-colors"

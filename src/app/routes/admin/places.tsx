@@ -30,6 +30,21 @@ const editPlaceSchema = z.object({
 })
 type EditPlaceValues = z.infer<typeof editPlaceSchema>
 
+function getAdminApiError(error: unknown, fallback: string): string {
+  if (error && typeof error === 'object' && 'response' in error) {
+    const data = (error as { response?: { data?: { message?: unknown } } }).response?.data
+    const message = data?.message
+    if (typeof message === 'string' && message.trim()) {
+      return message.replace(/_/g, ' ')
+    }
+    if (Array.isArray(message) && typeof message[0] === 'string') {
+      return message[0].replace(/_/g, ' ')
+    }
+  }
+  if (error instanceof Error && error.message.trim()) return error.message
+  return fallback
+}
+
 export default function AdminPlacesRoute() {
   const [status, setStatus] = useState<(typeof statuses)[number]>('all')
   const [keyword, setKeyword] = useState('')
@@ -114,15 +129,25 @@ export default function AdminPlacesRoute() {
 
   useEffect(() => {
     if (!editingPlace) return
+    const categories = categoriesQuery.data ?? []
+    const categoryId =
+      (editingPlace.category &&
+        categories.find((c) => c.id === editingPlace.category)?.id) ||
+      (editingPlace.categoryName &&
+        categories.find(
+          (c) => c.name.toLowerCase() === editingPlace.categoryName!.toLowerCase(),
+        )?.id) ||
+      (editingPlace.category?.match(/^[0-9a-f-]{36}$/i) ? editingPlace.category : '') ||
+      ''
     reset({
       name: editingPlace.name ?? '',
       description: (editingPlace.description ?? '') as string,
       address: editingPlace.address ?? '',
-      category: editingPlace.category ?? '',
+      category: categoryId,
       thumbnailUrl: editingPlace.thumbnailUrl ?? '',
       imageUrl: editingPlace.imageUrl ?? '',
     })
-  }, [editingPlace, reset])
+  }, [editingPlace, reset, categoriesQuery.data])
 
   function executeConfirmAction() {
     if (!confirmAction) return
@@ -407,6 +432,7 @@ export default function AdminPlacesRoute() {
                             className="py-1.5 px-3 text-xs"
                             disabled={reject.isPending}
                             onClick={() => {
+                              reject.reset()
                               setRejectingPlace(p)
                               setRejectReason('')
                             }}
@@ -567,7 +593,10 @@ export default function AdminPlacesRoute() {
               noValidate
             >
               {updatePlace.isError && (
-                <Alert variant="error" message="Failed to update place." />
+                <Alert
+                  variant="error"
+                  message={getAdminApiError(updatePlace.error, 'Failed to update place.')}
+                />
               )}
               <div className="grid grid-cols-2 gap-4">
                 <DynamicFormFields
@@ -635,6 +664,12 @@ export default function AdminPlacesRoute() {
               </button>
             </div>
             <div className="px-6 py-5 space-y-3">
+              {reject.isError && (
+                <Alert
+                  variant="error"
+                  message="Could not reject this place. It may no longer be pending, or the server returned an error."
+                />
+              )}
               <p className="text-sm text-on-surface-variant">
                 Request: <span className="font-semibold text-on-surface">{rejectingPlace.name}</span>
               </p>
@@ -672,6 +707,7 @@ export default function AdminPlacesRoute() {
                     { id: rejectingPlace.id, reason: rejectReason.trim() },
                     {
                       onSuccess: () => {
+                        reject.reset()
                         setRejectingPlace(null)
                         setRejectReason('')
                       },

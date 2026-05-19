@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#e2e2e2",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f5f3f3",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-container": "#838484",
+                    "surface-container-high": "#e9e8e7",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#747878",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474646",
+                    "primary-fixed": "#e5e2e1",
+                    "on-background": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-variant": "#e3e2e2",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#303031",
+                    "surface-dim": "#dbdad9",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#1a1c1c",
+                    "background": "#fbf9f9",
+                    "surface-bright": "#fbf9f9",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface": "#fbf9f9",
+                    "on-secondary-container": "#5f6161",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container": "#efeded",
+                    "secondary": "#5d5f5f",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dcdddd",
+                    "primary": "#000000",
+                    "on-surface": "#1b1c1c",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-primary-container": "#858383",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1a1c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "unit": "8px",
+                    "margin-edge": "40px",
+                    "stack-lg": "64px",
+                    "container-max": "1280px",
+                    "gutter": "24px",
+                    "stack-md": "32px",
+                    "stack-sm": "16px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
+        }
+        .canvas-frame {
+            border: 1px solid #e0e0e0;
+            box-shadow: 0 30px 40px rgba(18, 18, 18, 0.05);
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-background min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-white/90 dark:bg-zinc-950/90 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800 shadow-sm flex justify-between items-center px-8 py-4 max-w-full">
+<div class="text-2xl font-black tracking-tighter text-zinc-900 dark:text-zinc-50 font-headline-lg">AETHER</div>
+<div class="hidden md:flex items-center gap-8 font-plus-jakarta text-sm tracking-wide uppercase font-medium">
+<a class="text-zinc-500 dark:text-zinc-400 pb-1 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300" href="#">Homepage</a>
+<a class="text-zinc-500 dark:text-zinc-400 pb-1 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300" href="#">My Trips</a>
+<a class="text-zinc-500 dark:text-zinc-400 pb-1 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300" href="#">Chatbot</a>
+<a class="text-zinc-500 dark:text-zinc-400 pb-1 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors duration-300" href="#">Social Journey</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-zinc-900 dark:text-zinc-50 hover:scale-95 transition-transform duration-200" data-icon="notifications">notifications</button>
+<div class="flex items-center gap-2 cursor-pointer group">
+<img alt="Profile" class="w-10 h-10 rounded-full border border-outline-variant group-hover:scale-95 transition-transform duration-200" data-alt="A professional close-up portrait of a sophisticated traveler with a soft-focus urban background. The lighting is natural and flattering, matching the high-end minimalist aesthetic of the UI. The individual has a friendly but composed expression, representing the target luxury clientele of the AETHER brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKSkN9lQ_VdJFpl5O2H-A_kGUEEHVdICLb-NxR0xvry6newsmt1UUsr5dbOcu0lPat-Nkj5sqZjutROyfyQss-QqsuMpzuDA03CUzFDyc8Nvab9Gel_6mnh5qXffgllTmyQB4dt8Km6p53e7dbEO0EuMEWrEOoWU2jMwKIUsbJtY-laFZ8XjLmij-p8MmQ5P-oSLND39sxeTEEfc9eedeR5DeGZULbBgdLMXtts5AeF5cljeJUjoRFv_JZ5defFt0vFqU3wUodWgc"/>
+<span class="material-symbols-outlined text-zinc-900 dark:text-zinc-50" data-icon="expand_more">expand_more</span>
+</div>
+</div>
+</nav>
+<main class="flex-grow pt-[80px]">
+<!-- Hero Section -->
+<section class="relative h-[70vh] w-full overflow-hidden">
+<div class="absolute inset-0 bg-zinc-900">
+<img alt="Aman Tokyo" class="w-full h-full object-cover" data-alt="A wide-angle, vibrant photograph of the Aman Tokyo hotel interior, showcasing its architectural grandeur with high ceilings and floor-to-ceiling windows overlooking the Tokyo skyline at dusk. The lighting is warm and inviting, contrasting with the deep blues of the evening sky. The composition is clean and architectural, emphasizing luxury and space in a modern minimalist style." src="https://lh3.googleusercontent.com/aida/ADBb0ughvBnj4-1EfLPMFIRmrbGebwMTF1XCiFKd_hAc-JrC5KWEeUD5MOWtjQGu65zyBbiRpa8XimBd86t3IJNXAn0C8XtyafyR5HmXTbNiN2RqXVXPNduIPT7rSCaPAg48sOZpofpxOkwNzOXYm-m5OVUGRcnUKEAcitG0Ihg6Bw3mHqjwTQarDlgVYFYztOtjJWyKF1ZgoDBXoel9jEbytC-kvMv2moWBSlg_VGxJQ9AbHu2Mv4dxunbCMtN99wGQLPnc3F_XYJZ4uQ"/>
+<div class="absolute inset-0 scrim-bottom"></div>
+</div>
+<div class="absolute bottom-0 left-0 w-full px-margin-edge pb-stack-lg max-w-container-max mx-auto left-1/2 -translate-x-1/2">
+<div class="flex flex-col gap-2">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-label-caps flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                        </span>
+<span class="bg-white/20 backdrop-blur-sm text-white px-3 py-1 rounded-full text-label-caps">LUXURY COLLECTION</span>
+</div>
+<h1 class="text-white font-display-xl tracking-tighter">Aman Tokyo</h1>
+<div class="flex items-center gap-4 text-white/90">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-lg" data-icon="location_on">location_on</span>
+<span class="font-body-lg">Otemachi Tower, Tokyo, Japan</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Main Content Grid -->
+<div class="max-w-container-max mx-auto px-margin-edge py-stack-lg grid grid-cols-12 gap-gutter">
+<!-- Left Column: Content -->
+<div class="col-span-12 lg:col-span-8 flex flex-col gap-stack-lg">
+<!-- Action Bar Mobile-First Layout -->
+<div class="flex flex-wrap items-center gap-4 pb-stack-sm border-b border-outline-variant">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps flex items-center gap-2 hover:bg-zinc-800 transition-colors">
+                        ADD TO TRIP
+                    </button>
+<button class="border border-primary text-primary px-6 py-4 rounded-lg font-label-caps flex items-center gap-2 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined" data-icon="favorite">favorite</span>
+                        FAVORITE
+                    </button>
+<button class="border border-primary text-primary px-6 py-4 rounded-lg font-label-caps flex items-center gap-2 hover:bg-zinc-50 transition-colors">
+<span class="material-symbols-outlined" data-icon="share">share</span>
+                        SHARE
+                    </button>
+</div>
+<!-- Description -->
+<div class="flex flex-col gap-stack-sm">
+<h2 class="font-headline-lg text-primary">An Urban Sanctuary</h2>
+<p class="text-on-surface-variant font-body-lg leading-relaxed max-w-3xl">
+                        Occupying the top six floors of the Otemachi Tower, Aman Tokyo is a sanctuary at the heart of a metropolis. Drawing its design inspiration from traditional Japanese residential structures, the hotel blends wood, Washi paper, and stone with modern technology. The result is a seamless harmony of legacy and contemporary luxury, offering unparalleled views of the Imperial Palace Gardens and Mount Fuji on the horizon.
+                    </p>
+</div>
+<!-- Guest Experiences (Amenities) -->
+<!-- Guest Reviews -->
+<div class="flex flex-col gap-stack-sm mb-stack-lg">
+<h3 class="font-label-caps text-on-surface-variant uppercase">Review Gallery</h3>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<img alt="Guest photo 1" class="w-full aspect-square object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDi9f0-tgnUQ94VZ8G5WEscTuTTNOfwG2NWXlZ4kSXfSUSxKoFk0bdtczkHimTcE99VxNFtM2bijxefg2980SUQMAsOCmc0zeMANzAPr29N3_btjZ1R9YTxZWeHvLOIbMLSvtVMFbiSYy3tLGFPWukls1yEx0jQRW7kQU7n7Evl4BtwlTIxyfitwS1d02YzjOiQCPzEO6O9FtQ7HCTxW45WXbuHfEy2D7BxDuN70X-R_62zKYU6UCR-phNjJd5aL4bQ6gvcGO8WF64"/>
+<img alt="Guest photo 2" class="w-full aspect-square object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBag13LWI6J0eQjCuOTDwgXQjb2OJPJxmzYiTPsUyyERTNsRvCkU6uO7zq2PD_P-qXRO_pwSaLI41vExes4Qo269h_0zxAAHAscZRwoUk4UeyDENNlSdOQoVPukPGN-H5Rck9QZs3Ogu9FHXI-PFbH8_rWXZE4kN_UPnNZm7yGRtDQoyf9wrxAALp5AoyvYHeCMBSnOz6hf_VOH0Wt0lGAWnG5rQOj90qigDaU8lOtG7L2kcePgVfJCWjkVkrLrApMP3AeqBqJsMCU"/>
+<img alt="Guest photo 3" class="w-full aspect-square object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0lQ1HfeLmyHxvTG2DeIbhwf06aPG6pmj-XL9x5pOPw6PwMOLsacAtAw4b10h-4WpgXxc8VWcourfhff4652EjZhrqcxaCzWtdk2mu0jydp5UcMLyFB_JvqLDv5Qjyj1Q1H840XLj_FGC6fsbbucELWL1Nb7SFrauNtP9cuaiztyCLTj5OigdZc6Wx4uahwxvrKVdPFMIhfAHbFlbDuVBBedo8O2iXHRG3pMUMZc6kT-n_zhkVSNX6W_U7UIzv-PFYz4X8bQ7_Rmw"/>
+<img alt="Guest photo 4" class="w-full aspect-square object-cover rounded-xl grayscale hover:grayscale-0 transition-all duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnNTBkoKsNwVw1YtcnqEefKvBdRgdQOgoKYy5GAvFeBTaWlwW5C9FH8Oeie4THsfsV2xgiaKmzlbiGPi_TDS4f9LeMZr-R1-AONLlnQs8wLyKfZ28YjuEJ1htsvHYeIJLVFzRBbY9CTOcuy-POswT9oHc7KUCa5qo4JPhwC2v8gcU9GJPFpVy1U7f3Xmbh1rbvVUT0NB1l9v_DFqUzQypSYSesy30T8QnidSnQ542JafNXddDM_uckGx5NYhLgr3g3Wfk7KTrBfhs"/>
+</div>
+</div><div class="flex flex-col gap-stack-md">
+<div class="flex flex-col gap-6">
+<div class="bg-[#b7f397]/30 p-8 rounded-3xl flex flex-col items-center gap-6">
+<div class="flex flex-col items-center gap-2 text-center">
+<div class="flex items-center gap-2 text-[#1c1b1b] font-medium">
+<span class="material-symbols-outlined">chat_bubble</span>
+<span>Share your experience at Aman Tokyo</span>
+</div>
+<p class="text-sm text-zinc-600">How was your stay? Let others know what you thought.</p>
+</div>
+<div class="flex items-center gap-1 mb-2">
+<button class="material-symbols-outlined text-2xl text-zinc-900 hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">star</button>
+<button class="material-symbols-outlined text-2xl text-zinc-900 hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">star</button>
+<button class="material-symbols-outlined text-2xl text-zinc-900 hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">star</button>
+<button class="material-symbols-outlined text-2xl text-zinc-900 hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">star</button>
+<button class="material-symbols-outlined text-2xl text-zinc-900 hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 0;">star</button>
+</div><div class="relative w-full max-w-2xl group">
+<input class="w-full bg-white border-2 border-zinc-900 rounded-full py-4 px-6 pr-24 text-zinc-900 focus:ring-0 focus:border-zinc-900 transition-all placeholder:text-zinc-400" placeholder="What did you think of this place?" type="text"/>
+<div class="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2"><button class="p-2 text-zinc-500 hover:text-zinc-900" title="Add Photo">
+<span class="material-symbols-outlined">photo_camera</span>
+</button>
+<button class="p-2 text-zinc-500 hover:text-zinc-900">
+<span class="material-symbols-outlined">mic</span>
+</button>
+<button class="bg-zinc-900 text-white p-2 rounded-full hover:scale-105 transition-transform">
+<span class="material-symbols-outlined">arrow_upward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="flex justify-between items-center px-2">
+<h3 class="font-headline-md text-primary">Guest Reviews</h3>
+<a class="text-label-caps text-outline hover:text-primary transition-colors" href="#">SEE ALL 482 REVIEWS</a>
+</div>
+</div>
+<div class="flex flex-col gap-gutter">
+<!-- Review 1 -->
+<div class="p-gutter border border-outline-variant rounded-xl flex flex-col gap-4 bg-white">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Reviewer" class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a stylish woman with a serene expression, captured in soft daylight. The image has a clean, professional aesthetic with neutral tones, fitting the luxury and minimalist identity of the AETHER brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVxAtnnHAZsH7OV1mSukEgcaR85oGsS2ES1OfS0QgcSHQQBn13iwHvqqHlDFqo8eqwjeDBhNMDYE5pKnqf5qvgC5bUJ7acbsIC4wDNe293kPrEfvrwwu7ywNIQbeeIuAy6Gy-f-fS7fF6XahTN1kZZDKLRuppq2PGeTi5W65S2_r2jdMOm5e6cHutki8kCGVqWjKN4bVZXVoMLGja8u7AE_rTQrUYuNDTD7CdVlm-lafT8Gj5C73gA838fwcm7zxTyvILo_5Xwxa8"/>
+<div>
+<h4 class="font-headline-md text-base">Elena Rodriguez</h4>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<span class="text-label-caps text-outline">OCT 2023</span>
+</div>
+<p class="text-on-surface-variant font-body-md italic">
+                                "The most incredible hotel experience I've ever had. The attention to detail in the architecture and the service was world-class. Waking up to the view of Mt. Fuji is something I'll never forget."
+                            </p>
+</div>
+<!-- Review 2 -->
+<div class="p-gutter border border-outline-variant rounded-xl flex flex-col gap-4 bg-white">
+<div class="flex justify-between items-start">
+<div class="flex gap-4">
+<img alt="Reviewer" class="w-12 h-12 rounded-full object-cover" data-alt="A close-up portrait of a well-dressed man in a minimalist setting, featuring clean lines and a sophisticated atmosphere. The lighting is high-key and modern, reflecting the premium quality and architectural focus of the Aman Tokyo brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Hv3Ewa5mGPG1jFqDRbJiJ74wpO03UlybfiJP3TDfJsNIVd5byrTHs41ugiIJQXos7qLFkZ_ywBbPwZuzxWZhhNXHvTjgT_HOXcrTXoXdCoUKn_rMJdYImHQkwOa03eKM4yzc2vMnE1SJu_tD4V_9ctlk9O5HjKzf5AGckwcv8S774MAh9gUskNZXBiJ22dNDIgoepe4_pdfaZwUsm4xDJfZtGxnlxLqjKTU4LMUwjJVpva0E03VKoPtNpEIqBXgJVVcd8wJsUWo"/>
+<div>
+<h4 class="font-headline-md text-base">Marcus Chen</h4>
+<div class="flex text-primary">
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star" data-weight="fill" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" data-icon="star">star</span>
+</div>
+</div>
+</div>
+<span class="text-label-caps text-outline">SEP 2023</span>
+</div>
+<p class="text-on-surface-variant font-body-md italic">
+                                "A serene escape from the hustle of Tokyo. The spa facilities are exceptional and the restaurant is a destination in its own right."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Sidebar (Map) -->
+<div class="col-span-12 lg:col-span-4">
+<div class="sticky top-[100px] flex flex-col gap-gutter">
+<div class="canvas-frame rounded-2xl overflow-hidden bg-white">
+<div class="h-64 bg-surface-container relative">
+<img alt="Map of Tokyo" class="w-full h-full object-cover grayscale opacity-50" data-alt="A detailed, high-contrast black and white map of Tokyo's Otemachi district, emphasizing a minimalist aesthetic with clean lines and geometric urban planning. The map is presented in a sophisticated gallery style, serving as a functional yet artistic element in a luxury interface." data-location="Tokyo, Japan" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0r6CDcYOvg9XWUltVf05MhRKxogKAdeHctsTT86C5K3IIEzGgEmo5DDBtDW__lPzHlik4SLFINOokNtt2ouHRnz5Q9-Behz51MiIDYsNebJnH-5qwZQF2jJO7hs2n-heTSQ9PD6qYjBxyhTyw-u4XFCLJMAQhQYfYv4LFHbXQrD1fqYJO1YX6_U60J4bpDsAFyqF_sWMKSNo1MHS7gXS-VU_nTz4Vs7zazTsxoQ0mKGnM3DYnkXs8RwJD8KnlOgbCkXdK5dn-zSU"/>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-xl">
+<span class="material-symbols-outlined" data-icon="location_pin" data-weight="fill" style="font-variation-settings: 'FILL' 1;">location_pin</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Additional Details Card -->
+<div class="bg-surface-container-low p-8 rounded-2xl flex flex-col gap-4">
+<h4 class="font-label-caps text-primary">TRIP PLANNER TIPS</h4>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-outline" data-icon="info">info</span>
+<p class="text-body-md text-on-surface-variant">Best time to visit for skyline views is during the clear autumn and winter months.</p>
+</div>
+<div class="flex gap-4 items-start">
+<span class="material-symbols-outlined text-outline" data-icon="event">event</span>
+<p class="text-body-md text-on-surface-variant">Booking 3 months in advance is recommended for weekend stays.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<section class="bg-zinc-50 py-stack-lg border-t border-zinc-200">
+<div class="max-w-container-max mx-auto px-margin-edge">
+<div class="flex justify-between items-end mb-8">
+<div>
+<h2 class="text-4xl font-extrabold uppercase tracking-tight text-primary mb-2">Similar Destinations</h2>
+<p class="text-on-surface-variant">Hand-picked luxury sanctuaries for your next journey.</p>
+</div>
+<button class="bg-white border border-zinc-900 text-zinc-900 px-6 py-2 rounded-full font-label-caps hover:bg-zinc-900 hover:text-white transition-all">EXPLORE ALL</button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Card 1 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-3xl overflow-hidden mb-4">
+<img alt="The Ritz-Carlton" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uh7L9Nf6-8W-x3K8p9tN-7uX-7t-7-8t-7-8t-7-8t"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full">
+<span class="material-symbols-outlined text-zinc-900">favorite</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">The Ritz-Carlton</h3>
+<div class="flex items-center gap-1 text-sm text-zinc-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Kyoto, Japan</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-zinc-900 text-white px-2 py-1 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.8</span>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-3xl overflow-hidden mb-4">
+<img alt="Park Hyatt Tokyo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uh7L9Nf6-8W-x3K8p9tN-7uX-7t-7-8t-7-8t-7-8t"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full">
+<span class="material-symbols-outlined text-zinc-900">favorite</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">Park Hyatt Tokyo</h3>
+<div class="flex items-center gap-1 text-sm text-zinc-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Shinjuku, Japan</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-zinc-900 text-white px-2 py-1 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.9</span>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-3xl overflow-hidden mb-4">
+<img alt="Hoshinoya Tokyo" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uh7L9Nf6-8W-x3K8p9tN-7uX-7t-7-8t-7-8t-7-8t"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full">
+<span class="material-symbols-outlined text-zinc-900">favorite</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">Hoshinoya Tokyo</h3>
+<div class="flex items-center gap-1 text-sm text-zinc-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Otemachi, Japan</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-zinc-900 text-white px-2 py-1 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>4.7</span>
+</div>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="group cursor-pointer">
+<div class="relative aspect-[4/5] rounded-3xl overflow-hidden mb-4">
+<img alt="Bulgari Hotel" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uh7L9Nf6-8W-x3K8p9tN-7uX-7t-7-8t-7-8t-7-8t"/>
+<div class="absolute top-4 right-4 bg-white/90 backdrop-blur p-2 rounded-full">
+<span class="material-symbols-outlined text-zinc-900">favorite</span>
+</div>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline-md text-lg mb-1">Bulgari Hotel</h3>
+<div class="flex items-center gap-1 text-sm text-zinc-500">
+<span class="material-symbols-outlined text-sm">location_on</span>
+<span>Ginza, Japan</span>
+</div>
+</div>
+<div class="flex items-center gap-1 bg-zinc-900 text-white px-2 py-1 rounded-lg text-xs font-bold">
+<span class="material-symbols-outlined text-[10px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span>5.0</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section><footer class="bg-zinc-950 dark:bg-black w-full mt-auto border-t border-zinc-800 flex flex-col md:flex-row justify-between items-center px-12 py-10 gap-6">
+<div class="text-xl font-bold text-zinc-50 font-plus-jakarta uppercase tracking-tighter">AETHER</div>
+<div class="flex flex-wrap justify-center gap-8 text-zinc-400 font-plus-jakarta text-xs tracking-widest uppercase">
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">Privacy Policy</a>
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">Terms of Service</a>
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">Sustainability</a>
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">Contact</a>
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">Instagram</a>
+<a class="hover:text-white transition-colors opacity-80 hover:opacity-100" href="#">LinkedIn</a>
+</div>
+<div class="text-zinc-400 font-plus-jakarta text-xs tracking-widest uppercase">
+            © 2024 AETHER LUXURY TRAVEL. ALL RIGHTS RESERVED.
+        </div>
+</footer>
+</body></html>

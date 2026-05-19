@@ -4,9 +4,11 @@ import { useMyTrips } from '@/features/trips/hooks/useTrips'
 import { tripsApi } from '@/features/trips/api/trips.api'
 import type { TripDay } from '@/features/trips/types/trips.types'
 import { formatTripApiUserMessage } from '@/features/trips/utils/trip-api-error-message'
+import { placeMatchesTripDestination } from '@/features/trips/utils/place-destination'
 
 interface AddPlaceToTripPopoverProps {
   placeId: string
+  placeDestinationId?: string | null
   triggerLabel?: string
   className?: string
   onDone?: () => void
@@ -14,6 +16,7 @@ interface AddPlaceToTripPopoverProps {
 
 export function AddPlaceToTripPopover({
   placeId,
+  placeDestinationId = null,
   triggerLabel = 'Add To Plan',
   className,
   onDone,
@@ -23,10 +26,18 @@ export function AddPlaceToTripPopover({
   const tripsQuery = useMyTrips()
   const queryClient = useQueryClient()
 
+  const eligibleTrips = (tripsQuery.data ?? []).filter((trip) =>
+    placeMatchesTripDestination(placeDestinationId, trip.destinationId),
+  )
+
   const addToTrip = useMutation({
     mutationFn: async (tripId: string) => {
-      const trip = (tripsQuery.data ?? []).find((t) => t.id === tripId)
+      const trip = eligibleTrips.find((t) => t.id === tripId)
       if (!trip) throw new Error('Trip not found')
+
+      if (!placeMatchesTripDestination(placeDestinationId, trip.destinationId)) {
+        throw new Error('place_destination_mismatch')
+      }
 
       let dayId = trip.days[0]?.id
       if (!dayId) {
@@ -118,8 +129,16 @@ export function AddPlaceToTripPopover({
               {!tripsQuery.isLoading && (tripsQuery.data ?? []).length === 0 && (
                 <p className="text-sm text-on-surface-variant">No trips found. Create a trip first.</p>
               )}
+              {!tripsQuery.isLoading &&
+                (tripsQuery.data ?? []).length > 0 &&
+                eligibleTrips.length === 0 && (
+                  <p className="text-sm text-on-surface-variant">
+                    {formatTripApiUserMessage('place_destination_mismatch')} Không có chuyến đi nào cùng
+                    destination với địa điểm này.
+                  </p>
+                )}
               <div className="max-h-72 overflow-y-auto space-y-2">
-                {(tripsQuery.data ?? []).map((trip) => (
+                {eligibleTrips.map((trip) => (
                   <button
                     key={trip.id}
                     type="button"

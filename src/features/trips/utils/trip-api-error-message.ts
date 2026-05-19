@@ -10,6 +10,8 @@ export function formatTripApiUserMessage(raw: string): string {
     trip_not_found: 'Không tìm thấy chuyến đi.',
     trip_save_no_temp_slot:
       'Không thể lưu: quá nhiều hoạt động trong một ngày, không chỗ trống tạm để đổi giờ an toàn. Thử chỉnh tay hoặc tách sang ngày khác.',
+    place_destination_mismatch:
+      'Địa điểm này không thuộc điểm đến của chuyến đi. Chỉ thêm các place cùng destination với trip.',
   }
   return messages[code] ?? raw
 }

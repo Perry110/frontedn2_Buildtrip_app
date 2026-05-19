@@ -35,7 +35,12 @@ function normalizePlace(input: unknown): AdminPlace {
         : p.deletedAt instanceof Date
           ? p.deletedAt.toISOString()
           : null,
-    deletedReason: typeof p.deletedReason === 'string' ? p.deletedReason : null,
+    deletedReason:
+      typeof p.deletedReason === 'string'
+        ? p.deletedReason
+        : typeof p.rejectionReason === 'string'
+          ? p.rejectionReason
+          : null,
     createdAt: typeof p.createdAt === 'string' ? p.createdAt : undefined,
     updatedAt: typeof p.updatedAt === 'string' ? p.updatedAt : undefined,
     ...p,

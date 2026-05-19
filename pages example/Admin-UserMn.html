@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TravelAdmin - User Management Console</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary-fixed": "#002113",
+                      "secondary-fixed-dim": "#4edea3",
+                      "on-primary-fixed": "#002117",
+                      "on-error": "#ffffff",
+                      "surface-container": "#edeeef",
+                      "primary-fixed": "#b0f0d6",
+                      "outline": "#707974",
+                      "primary-fixed-dim": "#95d3ba",
+                      "on-background": "#191c1d",
+                      "inverse-primary": "#95d3ba",
+                      "on-secondary-fixed-variant": "#005236",
+                      "tertiary-fixed-dim": "#c6c6c6",
+                      "surface-container-high": "#e7e8e9",
+                      "on-tertiary": "#ffffff",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f0f1f2",
+                      "outline-variant": "#bfc9c3",
+                      "surface-container-highest": "#e1e3e4",
+                      "surface-container-low": "#f3f4f5",
+                      "secondary-fixed": "#6ffbbe",
+                      "on-surface": "#191c1d",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "primary-container": "#064e3b",
+                      "error": "#ba1a1a",
+                      "on-primary-fixed-variant": "#0b513d",
+                      "on-secondary-container": "#00714d",
+                      "primary": "#003527",
+                      "surface": "#f8f9fa",
+                      "background": "#f8f9fa",
+                      "surface-variant": "#e1e3e4",
+                      "surface-tint": "#2b6954",
+                      "tertiary-container": "#444444",
+                      "on-secondary": "#ffffff",
+                      "on-surface-variant": "#404944",
+                      "surface-dim": "#d9dadb",
+                      "tertiary-fixed": "#e2e2e2",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary": "#2e2e2e",
+                      "on-tertiary-fixed-variant": "#474747",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-lowest": "#ffffff",
+                      "on-primary-container": "#80bea6",
+                      "on-tertiary-container": "#b1b1b1",
+                      "on-tertiary-fixed": "#1b1b1b",
+                      "secondary-container": "#6cf8bb",
+                      "secondary": "#006c49"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "container-padding": "32px",
+                      "xl": "40px",
+                      "unit": "4px",
+                      "lg": "24px",
+                      "xs": "4px",
+                      "md": "16px",
+                      "gutter": "20px",
+                      "sm": "8px"
+              },
+              "fontFamily": {
+                      "label-caps": ["Plus Jakarta Sans"],
+                      "body-sm": ["Plus Jakarta Sans"],
+                      "body-base": ["Plus Jakarta Sans"],
+                      "title-sm": ["Plus Jakarta Sans"],
+                      "display-lg": ["Plus Jakarta Sans"],
+                      "headline-md": ["Plus Jakarta Sans"],
+                      "data-tabular": ["Plus Jakarta Sans"]
+              }
+            },
+          },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-base antialiased">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full w-[260px] z-50 bg-[#064E3B] dark:bg-slate-950 border-r border-white/10 flex flex-col py-6 font-['Plus_Jakarta_SANS'] text-sm tracking-tight">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary-container" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+</div>
+<h1 class="text-xl font-bold text-white uppercase tracking-wider">TravelAdmin</h1>
+</div>
+<nav class="flex-1 flex flex-col space-y-1 px-3">
+<a class="flex items-center gap-3 px-4 py-3 rounded transition-colors text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded transition-colors border-l-4 border-emerald-400 bg-emerald-400/10 text-white font-semibold scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span>Users</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded transition-colors text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span>Places</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded transition-colors text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="star_rate">star_rate</span>
+<span>Reviews</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded transition-colors text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="history">history</span>
+<span>Activity Logs</span>
+</a>
+</nav>
+<div class="px-3 mt-auto">
+<div class="mb-4 px-4 text-xs font-bold text-white/40 tracking-widest uppercase">System</div>
+<a class="flex items-center gap-3 px-4 py-3 rounded text-white/80 hover:text-white hover:bg-white/5 transition-all duration-200 scale-100 active:scale-95" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span>Profile Settings</span>
+</a>
+<div class="mt-6 px-4 pt-6 border-t border-white/10">
+<p class="text-[10px] text-white/40">Suite v2.4</p>
+</div>
+</div>
+</aside>
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-260px)] z-40 bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 flex justify-between items-center h-16 px-8 ml-[260px] font-['Plus_Jakarta_SANS'] text-sm font-medium">
+<div class="flex items-center gap-6 flex-1">
+<h2 class="text-lg font-black text-slate-900 dark:text-white">Admin Suite</h2>
+<div class="relative w-full max-w-md focus-within:ring-2 focus-within:ring-emerald-500 rounded-lg">
+<span class="absolute inset-y-0 left-0 pl-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 border-none rounded-lg text-sm focus:ring-0" placeholder="Search directory..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-gray-50 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="status_check">check</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 mx-2"></div>
+<img alt="Administrator profile thumbnail" class="w-8 h-8 rounded-full border border-gray-200" data-alt="A professional headshot of a middle-aged male administrator with a confident expression, set against a blurred modern office background. The lighting is bright and clean, emphasizing a professional light-mode aesthetic. The color palette features natural skin tones, white office elements, and subtle emerald accents in his attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGODDtF31FAECk54spLtaq5P-JsYLBQi4PAONsvtsVZ5VCPkbEj8IcRwNhJnxZkIdCjexGwRHu2E6tZuGKKwpAtBX_8s7oO030T7OQOsabp0wajbv5ttv0Y-Abd1eWyWUBWkVh3mhXd3sdTCB-ldkE94qGukctnfIuRiUoB5MpCj6podqldg24eatbLYn66HjlzUAh8R_04TNVbMnBt6Iw_DAlVIkVWqAIsbor22JOvlp8C0v4vPqgKexZkp1wzGDJIE1Z_GB1KWw"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-[260px] pt-16 p-container-padding">
+<!-- Header Section -->
+<div class="flex justify-between items-end mb-8">
+<div>
+<nav class="flex items-center gap-2 text-slate-400 text-xs font-label-caps uppercase tracking-widest mb-2">
+<span>Directory</span>
+<span class="material-symbols-outlined text-[14px]">chevron_right</span>
+<span class="text-secondary font-bold">Users</span>
+</nav>
+<h3 class="font-headline-md text-headline-md text-slate-900">User Management</h3>
+</div>
+<button class="bg-black text-white px-6 py-2.5 rounded-lg font-bold flex items-center gap-2 transition-all hover:bg-slate-800 active:scale-95 shadow-lg shadow-slate-200">
+<span class="material-symbols-outlined text-[20px]">person_add</span>
+                Create User
+            </button>
+</div>
+<!-- Metric Bento Grid -->
+<div class="grid grid-cols-12 gap-gutter mb-8">
+<div class="col-span-4 bg-white p-6 rounded-xl border border-[#E5E7EB] flex flex-col justify-between">
+<div>
+<p class="text-slate-500 font-label-caps text-label-caps uppercase tracking-widest mb-4">Total Directory</p>
+<h4 class="text-[32px] font-bold text-slate-900">12,842</h4>
+<p class="text-xs text-secondary font-semibold mt-1 flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+                        +14% from last month
+                    </p>
+</div>
+<div class="mt-6 h-12 w-full flex items-end gap-1">
+<div class="flex-1 bg-slate-100 rounded-t h-[40%]"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[60%]"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[55%]"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[80%]"></div>
+<div class="flex-1 bg-slate-100 rounded-t h-[45%]"></div>
+<div class="flex-1 bg-slate-200 rounded-t h-[90%]"></div>
+<div class="flex-1 bg-secondary rounded-t h-[100%]"></div>
+</div>
+</div>
+<div class="col-span-8 bg-white p-6 rounded-xl border border-[#E5E7EB] relative overflow-hidden flex flex-col justify-between">
+<div class="z-10">
+<p class="text-slate-500 font-label-caps text-label-caps uppercase tracking-widest mb-1">Active Nodes</p>
+<div class="flex items-baseline gap-4">
+<h4 class="text-[32px] font-bold text-slate-900">8,921</h4>
+<div class="px-2 py-0.5 bg-secondary-container/30 text-secondary text-[11px] font-bold rounded border border-secondary-container">LIVE</div>
+</div>
+</div>
+<div class="mt-4 flex-1">
+<img alt="System Activity Chart" class="w-full h-full object-cover rounded-lg" data-alt="A sophisticated data visualization chart showing a series of upward-trending nodes and connections in a minimalist digital landscape. The design uses a clean white background with crisp emerald green and deep forest green lines and dots. The style is analytical and high-tech, fitting a corporate admin dashboard aesthetic with professional, soft lighting." src="https://lh3.googleusercontent.com/aida/ADBb0ughvBnj4-1EfLPMFIRmrbGebwMTF1XCiFKd_hAc-JrC5KWEeUD5MOWtjQGu65zyBbiRpa8XimBd86t3IJNXAn0C8XtyafyR5HmXTbNiN2RqXVXPNduIPT7rSCaPAg48sOZpofpxOkwNzOXYm-m5OVUGRcnUKEAcitG0Ihg6Bw3mHqjwTQarDlgVYFYztOtjJWyKF1ZgoDBXoel9jEbytC-kvMv2moWBSlg_VGxJQ9AbHu2Mv4dxunbCMtN99wGQLPnc3F_XYJZ4uQ"/>
+</div>
+</div>
+</div>
+<!-- Filters & Table -->
+<div class="bg-white rounded-xl border border-[#E5E7EB] overflow-hidden">
+<div class="p-6 border-b border-[#E5E7EB] flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<div class="flex border border-[#E5E7EB] rounded-lg overflow-hidden">
+<button class="px-4 py-2 text-sm font-semibold bg-slate-50 text-slate-900 border-r border-[#E5E7EB]">All Users</button>
+<button class="px-4 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors border-r border-[#E5E7EB]">Administrators</button>
+<button class="px-4 py-2 text-sm font-medium text-slate-500 hover:bg-slate-50 transition-colors">Moderators</button>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<select class="bg-white border-[#E5E7EB] text-slate-600 text-sm rounded-lg py-2 pl-3 pr-8 focus:ring-secondary focus:border-secondary">
+<option>Status: All</option>
+<option>Active</option>
+<option>Locked</option>
+<option>Pending</option>
+</select>
+<button class="px-4 py-2 border border-black rounded-lg text-sm font-bold hover:bg-slate-50 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+                        Filters
+                    </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead class="bg-[#F3F4F6]">
+<tr>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase tracking-widest border-b border-[#E5E7EB]">Identity</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase tracking-widest border-b border-[#E5E7EB]">Credential Path</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase tracking-widest border-b border-[#E5E7EB]">Clearance</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase tracking-widest border-b border-[#E5E7EB]">Authorization</th>
+<th class="px-6 py-4 font-label-caps text-label-caps text-slate-500 uppercase tracking-widest border-b border-[#E5E7EB] text-right">Commands</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#E5E7EB]">
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center overflow-hidden border border-emerald-200">
+<img alt="Marcus Chen" class="w-full h-full object-cover" data-alt="A portrait of a young professional man with short dark hair and a friendly smile, photographed in soft, high-key natural lighting. The aesthetic is clean and corporate, featuring a palette of whites, soft greys, and subtle emerald green accents in the background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRjwruPxVfbn54d8cr9jRDzbJgikdEozlNBuqq70djmN2oAfa4bG5s6RkGqwUrT1Sk6P1-jvJ_tRfqaSP1SWk874NRchcKYaI7R08i2gIhSlz007woDqeVvIALiRwaTWPr6sVriaJe_nBa0B_njfYzVCC6ChnpGp94FJ-shaB2GJY9xlnJYFBwzAqpoNbAXi1VcQ-0WzVVZ4k1X6BgcLz4iFDMT-WksAk2NrQOQWr-DMaOz-pmpBUuK5ZNx1hG8VxN-jdtkZRhTuE"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 text-body-base">Marcus Chen</p>
+<p class="text-xs text-slate-500">@mchen_delta</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-data-tabular text-slate-600">marcus.chen@traveladmin.io</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary-container text-on-primary-container">SUPERVISOR</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-sm font-bold text-slate-900">ACTIVE</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-black hover:bg-slate-100 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-secondary hover:bg-secondary/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-error hover:bg-error/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-slate-100 flex items-center justify-center overflow-hidden border border-slate-200">
+<img alt="Sarah Jenkins" class="w-full h-full object-cover" data-alt="A portrait of a confident female executive with glasses and dark hair, set against a bright, minimalist studio backdrop. The lighting is diffused and professional, creating a clean light-mode look. The color palette is dominated by neutral whites and blacks, with a hint of emerald green in the lighting accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgjs9nql2k2YP0q9jOuMTpimQ-PVJ61homlDqs9pHeDWU83aj4Cvv2vw-BtJLFFrZ2EkZEcaAsJgYTGGnHdCppykjbduQLag8MqS1CX2PagvGeo0wdUJGsWOrMdz1d793_Km7OpdintUR2fZJmq6QwaWEMVYF4mOW8Dp4X-SZZWex_hhmq5p36WzyV8DgxdBIXHFzTla8icTrqRWYhG3RvgsWULjifl-Tu1Nlqv4P4UP2OOetfrIxHUXwA6yP88W5qqJYipW7rFDs"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 text-body-base">Sarah Jenkins</p>
+<p class="text-xs text-slate-500">@s_jenkins</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-data-tabular text-slate-600">s.jenkins@node.network</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">OPERATOR</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-slate-400">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="text-sm font-bold">LOCKED</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-black hover:bg-slate-100 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-secondary hover:bg-secondary/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">lock_open</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-error hover:bg-error/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-emerald-100 flex items-center justify-center overflow-hidden border border-emerald-200">
+<img alt="Alex Rivera" class="w-full h-full object-cover" data-alt="A portrait of a male professional in a modern setting, featuring a clean-shaven look and organized hair. The background is a brightly lit, high-end office lobby. The scene follows a light-mode design language with a balance of crisp white walls, sleek black furniture, and subtle emerald-tinted glass panels." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9wM_H23q_3LKmqKpisuzolo_Sffmyr_cydjxIHK_BHUAqs-O1OcyDiKuGv_T7EPp4I6tzJczaeH-fXByiu_dsi_TuJjTRoOYfYhbogUi_jEDMf26pbmyCDjsgqyT4pRkuJsPSLqp0vaEXqR2OFAspaxU1vEmr40PdXhBdTxPN61ShXL42BFDXhZBmkjSdJ7wPC29INyKyK6HjmdR137j8Zq3JQS-ih_NaIw4XEJGdf_pn5Q817MqGX3jN7wpeiFc4Q_TjYH7dX5g"/>
+</div>
+<div>
+<p class="font-bold text-slate-900 text-body-base">Alex Rivera</p>
+<p class="text-xs text-slate-500">@arivera_sys</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-sm font-data-tabular text-slate-600">alex.rivera@internal.com</td>
+<td class="px-6 py-4">
+<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-white">ADMINISTRATOR</span>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-secondary"></div>
+<span class="text-sm font-bold text-slate-900">ACTIVE</span>
+</div>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-1.5 text-slate-400 hover:text-black hover:bg-slate-100 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-secondary hover:bg-secondary/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-error hover:bg-error/5 rounded transition-all">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Shell -->
+<div class="p-6 border-t border-[#E5E7EB] flex items-center justify-between">
+<p class="text-sm text-slate-500">Showing <span class="font-bold text-slate-900">1-10</span> of <span class="font-bold text-slate-900">12,842</span> users</p>
+<div class="flex items-center gap-1">
+<button class="p-2 border border-[#E5E7EB] rounded-lg text-slate-400 hover:bg-slate-50 transition-colors disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-[20px]">chevron_left</span>
+</button>
+<button class="px-4 py-2 bg-slate-900 text-white rounded-lg text-sm font-bold">1</button>
+<button class="px-4 py-2 border border-transparent text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">2</button>
+<button class="px-4 py-2 border border-transparent text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">3</button>
+<span class="px-2 text-slate-400">...</span>
+<button class="px-4 py-2 border border-transparent text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors">128</button>
+<button class="p-2 border border-[#E5E7EB] rounded-lg text-slate-400 hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Banner Asset Integration -->
+<div class="mt-8 relative h-[180px] rounded-xl overflow-hidden group">
+<img alt="Global Network Connectivity" class="w-full h-full object-cover grayscale opacity-40 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700" data-alt="A grand cinematic view of a futuristic digital globe representing global connectivity and data travel nodes. The image uses a stark, high-contrast palette of deep forest greens, emerald flashes, and pure blacks. The lighting is dramatic and moody, emphasizing the vast scale of a global travel platform's backend network." src="https://lh3.googleusercontent.com/aida/ADBb0uiEeYFVZs26ZDFTRK12jPlCW1d8GByHiaa-8x6V9mKHf96lyCuBRS2bW-ZsM60aSX_Hh9WljDdnTnZVHoakfWgKGwJ9ZFXBIQCohE4trT0mT6IG7PB4HthkcPRA6o4U5O-jocFh5877zJUdVqu1_y2X0LX9YF_s37FupzCY3qaBd7sHPYoOn6dUv8hdxeUO5k9hexunQe_6Hzb2NENkLeEmyxiRyLAcOL3evodRRhNMzMdy_HhJI0f4l1pR7qCtynZOgmD2xzVK"/>
+<div class="absolute inset-0 bg-gradient-to-r from-primary-container/90 to-transparent flex items-center p-10">
+<div class="max-w-md">
+<h5 class="text-white text-xl font-bold mb-2">Network Scalability Insight</h5>
+<p class="text-white/70 text-sm mb-4">Your administrative reach has increased by 22% this quarter across 4 new geographical nodes.</p>
+<button class="bg-secondary text-on-secondary-fixed px-4 py-2 rounded-lg text-sm font-bold hover:bg-secondary-fixed transition-colors">Explore Coverage</button>
+</div>
+</div>
+</div>
+</main>
+<!-- FAB Action (Contextual for User Page) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-secondary text-white rounded-full shadow-xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-40">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

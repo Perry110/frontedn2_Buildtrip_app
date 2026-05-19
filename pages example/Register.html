@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "tertiary-fixed": "#e2e2e2",
+                    "tertiary-fixed-dim": "#c6c6c7",
+                    "surface-container-highest": "#e3e2e2",
+                    "on-tertiary-fixed": "#1a1c1c",
+                    "primary-fixed-dim": "#c8c6c5",
+                    "on-error-container": "#93000a",
+                    "surface-container-low": "#f5f3f3",
+                    "on-surface-variant": "#444748",
+                    "on-tertiary-container": "#838484",
+                    "surface-container-high": "#e9e8e7",
+                    "secondary-fixed": "#e2e2e2",
+                    "outline": "#747878",
+                    "on-secondary": "#ffffff",
+                    "on-primary-fixed-variant": "#474646",
+                    "primary-fixed": "#e5e2e1",
+                    "on-background": "#1b1c1c",
+                    "inverse-on-surface": "#f2f0f0",
+                    "surface-variant": "#e3e2e2",
+                    "surface-tint": "#5f5e5e",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-surface": "#303031",
+                    "surface-dim": "#dbdad9",
+                    "on-secondary-fixed-variant": "#454747",
+                    "tertiary-container": "#1a1c1c",
+                    "background": "#fbf9f9",
+                    "surface-bright": "#fbf9f9",
+                    "outline-variant": "#c4c7c7",
+                    "on-tertiary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface": "#fbf9f9",
+                    "on-secondary-container": "#5f6161",
+                    "inverse-primary": "#c8c6c5",
+                    "surface-container": "#efeded",
+                    "secondary": "#5d5f5f",
+                    "on-primary-fixed": "#1c1b1b",
+                    "on-primary": "#ffffff",
+                    "secondary-container": "#dcdddd",
+                    "primary": "#000000",
+                    "on-surface": "#1b1c1c",
+                    "error": "#ba1a1a",
+                    "primary-container": "#1c1b1b",
+                    "on-tertiary-fixed-variant": "#454747",
+                    "on-primary-container": "#858383",
+                    "secondary-fixed-dim": "#c6c6c7",
+                    "error-container": "#ffdad6",
+                    "on-secondary-fixed": "#1a1c1c"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "stack-sm": "16px",
+                    "stack-md": "32px",
+                    "unit": "8px",
+                    "margin-edge": "40px",
+                    "container-max": "1280px",
+                    "stack-lg": "64px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "label-caps": ["Plus Jakarta Sans"],
+                    "display-xl": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "700"}],
+                    "display-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scrim-bottom {
+            background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, rgba(0,0,0,0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-md text-on-surface"><div class="absolute top-0 left-0 p-12 z-50 pointer-events-none">
+<div class="font-headline-lg font-bold tracking-[0.3em] text-primary">AETHER</div>
+</div>
+<!-- TopAppBar -->
+<!-- Main Registration Shell -->
+<main class="min-h-screen flex flex-col md:flex-row">
+<!-- Left Side: High-Impact Imagery -->
+<section class="relative w-full md:w-1/2 h-64 md:h-auto overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="A breathtaking, wide-angle cinematic shot of a sleek private jet flying over an endless expanse of turquoise ocean waves. The lighting is high-key and vibrant, capturing the crystalline clarity of the water beneath. The composition follows a minimalist and architectural aesthetic, with the aircraft acting as a sharp geometric element against the organic blue patterns. The atmosphere is expansive, luxurious, and serene, embodying the pinnacle of travel sophistication." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEQGLwNuEnmB61poh3PADD3k_ceNIXUVfrCgSWyxZyYPN9v-gTYNPZUWHVMnqcAwaNw2sZM0itRXDAJQVn3k_wkL6zUgLnACYIhnI6_d27o7r_ULdmesKKhX1f6OaBRLHW4W5OXK-dSBscrD5c1iqPkVC2HKed3GBm7ZjCk_cgPg4MHOvhBMzdT6N-Nm37UbJueHltBEsRE5EcLKkNpQV0PrkS4lg7ZRH42HBCom0SrHX0JGmNQ0QrwuyjiM0ejcrKyBVJpuI2Loc')">
+</div>
+<div class="absolute inset-0 scrim-bottom flex flex-col justify-end p-margin-edge">
+<h1 class="font-display-xl text-white max-w-md">Begin your journey.</h1>
+<p class="font-body-lg text-white/80 mt-4 max-w-sm">Access the world's most exclusive destinations through the Aether network.</p>
+</div>
+</section>
+<!-- Right Side: Clean Form Surface -->
+<section class="w-full md:w-1/2 bg-surface-container-lowest flex items-center justify-center p-gutter md:p-margin-edge">
+<div class="w-full max-w-md space-y-stack-lg">
+<div class="space-y-unit">
+<h2 class="font-headline-lg text-primary">Create Account</h2>
+<p class="font-body-md text-on-surface-variant">Enter your details to join our global collective.</p>
+</div>
+<form class="space-y-stack-md">
+<!-- Google Auth Button -->
+<!-- Input Fields -->
+<div class="space-y-stack-sm">
+<div class="space-y-unit">
+<label class="font-label-caps text-on-surface uppercase text-[11px] block">Full Name</label>
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 font-body-md transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" placeholder="Johnathan Doe" type="text"/>
+</div>
+<div class="space-y-unit">
+<label class="font-label-caps text-on-surface uppercase text-[11px] block">Email</label>
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 font-body-md transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" placeholder="j.doe@aether.com" type="email"/>
+</div>
+<div class="space-y-unit">
+<label class="font-label-caps text-on-surface uppercase text-[11px] block">Password</label>
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 font-body-md transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" placeholder="••••••••" type="password"/>
+</div><div class="space-y-unit">
+<label class="font-label-caps text-on-surface uppercase text-[11px] block">Confirm Password</label>
+<input class="w-full bg-transparent border border-outline-variant focus:border-primary focus:ring-0 rounded-lg p-4 font-body-md transition-all duration-300 outline-none placeholder:text-on-surface-variant/40" placeholder="••••••••" type="password"/>
+</div>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary text-on-primary py-4 rounded-lg font-label-caps uppercase tracking-widest hover:bg-zinc-800 transition-colors duration-300 shadow-lg shadow-primary/10" type="submit">
+                        Create Account
+                    </button>
+<p class="text-center font-body-md text-on-surface-variant pt-unit">
+                        Already have an account? 
+                        <a class="text-primary font-bold hover:underline" href="#">Log in</a>
+</p>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-black border-t border-zinc-900 flex flex-col md:flex-row justify-center items-center gap-8 py-12 px-6">
+<div class="hidden font-headline-lg font-bold tracking-[0.3em] text-white">AETHER</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500 hover:text-white transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Privacy &amp; Legal</a>
+<a class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500 hover:text-white transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Contact</a>
+<a class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500 hover:text-white transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Careers</a>
+<a class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500 hover:text-white transition-colors duration-300 opacity-80 hover:opacity-100" href="#">News</a>
+<a class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500 hover:text-white transition-colors duration-300 opacity-80 hover:opacity-100" href="#">Locations</a>
+</div>
+<div class="font-label-caps text-[11px] tracking-wider uppercase text-zinc-500">AETHER TRAVEL © 2024</div>
+</footer>
+</body></html>

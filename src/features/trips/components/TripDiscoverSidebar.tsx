@@ -6,6 +6,9 @@ import { env } from '@/config/env'
 import { placesApi } from '@/features/places/api/places.api'
 import type { PlaceListItem } from '@/features/places/types/places.types'
 import { postRecommend } from '@/features/trips/api/recommend.api'
+import { placeMatchesTripDestination } from '@/features/trips/utils/place-destination'
+import { useTrackBehavior } from '@/features/tracking/hooks/useTrackBehavior'
+import { BehaviorActionType } from '@/features/tracking/types/tracking.types'
 
 type DiscoverChip = 'all' | 'hotels' | 'dining' | 'art' | 'cocktails'
 
@@ -20,6 +23,7 @@ const CHIPS: { id: DiscoverChip; label: string }[] = [
 const BATCH_SIZE = 10
 const DISCOVER_RADIUS_KM = 10
 const DESTINATION_SEARCH_LIMIT_MAX = 50
+const DESTINATION_SEARCH_MAX_PAGES = 5
 
 function chipDisplayLabel(label: string): string {
   return label.toUpperCase()
@@ -94,6 +98,7 @@ export function TripDiscoverSidebar({
 }: TripDiscoverSidebarProps) {
   const user = useAuthStore((s) => s.user)
   const userId = user?.id ?? 'guest'
+  const { trackAction, trackImpressions } = useTrackBehavior('discover')
 
   const [searchQuery, setSearchQuery] = useState('')
   const [chip, setChip] = useState<DiscoverChip>('all')
@@ -116,45 +121,58 @@ export function TripDiscoverSidebar({
   }, [open, tripDestinationId])
   useEffect(() => {
     setRecommendBatch(0)
-  }, [chip, searchQuery])
+  }, [chip, searchQuery, selectedDayId, anchorPlacePayload?.place_id])
 
   const searchTrimmed = searchQuery.trim()
+
+  const hasCatalogAnchor =
+    Boolean(tripDestinationId) ||
+    (Number.isFinite(refCoords.lat) &&
+      Number.isFinite(refCoords.lng) &&
+      !(refCoords.lat === 0 && refCoords.lng === 0))
 
   const destinationQuery = useQuery({
     queryKey: [
       'places',
       'search',
       'discover-sidebar',
-      'destination-all',
-      tripDestinationId,
+      tripDestinationId ?? 'catalog-wide',
       searchTrimmed,
+      refCoords.lat,
+      refCoords.lng,
     ],
     queryFn: async () => {
       const q = searchTrimmed || undefined
-      const first = await placesApi.search({
-        destinationId: tripDestinationId ?? undefined,
+      const base = {
         q,
-        sort: 'rating_desc',
-        page: 1,
+        sort: 'rating_desc' as const,
         limit: DESTINATION_SEARCH_LIMIT_MAX,
+        ...(tripDestinationId ? { destinationId: tripDestinationId } : {}),
+      }
+      const first = await placesApi.search({
+        ...base,
+        page: 1,
       })
-      const totalPages = Math.ceil(first.total / DESTINATION_SEARCH_LIMIT_MAX)
+      const rawPages = Number.isFinite(first.total)
+        ? Math.ceil(first.total / DESTINATION_SEARCH_LIMIT_MAX)
+        : 1
+      const totalPages = Math.min(Math.max(rawPages, 1), DESTINATION_SEARCH_MAX_PAGES)
       if (totalPages <= 1) return first.items
 
-      const rest = await Promise.all(
+      const rest = await Promise.allSettled(
         Array.from({ length: totalPages - 1 }).map((_, idx) =>
           placesApi.search({
-            destinationId: tripDestinationId ?? undefined,
-            q,
-            sort: 'rating_desc',
+            ...base,
             page: idx + 2,
-            limit: DESTINATION_SEARCH_LIMIT_MAX,
           }),
         ),
       )
-      return [first.items, ...rest.map((r) => r.items)].flat()
+      const restItems = rest
+        .filter((r): r is PromiseFulfilledResult<Awaited<ReturnType<typeof placesApi.search>>> => r.status === 'fulfilled')
+        .flatMap((r) => r.value.items)
+      return [...first.items, ...restItems]
     },
-    enabled: open && Boolean(tripDestinationId),
+    enabled: open && hasCatalogAnchor,
     staleTime: 30_000,
   })
 
@@ -164,9 +182,10 @@ export function TripDiscoverSidebar({
     return rows.filter((p) => {
       if (itineraryPlaceIds.has(p.id)) return false
       if (anchorId && p.id === anchorId) return false
+      if (!placeMatchesTripDestination(p.destination?.id, tripDestinationId)) return false
       return true
     })
-  }, [destinationQuery.data, itineraryPlaceIds, anchorPlacePayload?.place_id])
+  }, [destinationQuery.data, itineraryPlaceIds, anchorPlacePayload?.place_id, tripDestinationId])
 
   const activeCandidates = useMemo(
     () => baseCandidates.filter((p) => matchesChip(p, chip)),
@@ -238,6 +257,33 @@ export function TripDiscoverSidebar({
     }
     return ordered
   }, [recommendQuery.data?.results, placeById])
+
+  const recommendTraceId = recommendQuery.data?.trace_id
+
+  useEffect(() => {
+    if (!recommendTraceId || !recommendQuery.data?.results?.length) return
+    trackImpressions(
+      recommendTraceId,
+      recommendQuery.data.results.map((r, index) => ({
+        place_id: r.place_id,
+        position_rank: index + 1,
+        anchor_place_id: anchorPlacePayload?.place_id ?? null,
+        itinerary_step: dayOptions.findIndex((d) => d.id === selectedDayId) + 1 || 1,
+        feat_bpr: r.feat_bpr,
+        feat_dist: r.feat_dist,
+        feat_tag_sim: r.feat_tag_sim,
+        feat_pop: r.feat_pop,
+      })),
+      'discover',
+    )
+  }, [
+    recommendTraceId,
+    recommendQuery.data?.results,
+    trackImpressions,
+    anchorPlacePayload?.place_id,
+    selectedDayId,
+    dayOptions,
+  ])
 
   const filteredRows = useMemo(() => {
     return rankedPlaces
@@ -329,7 +375,6 @@ export function TripDiscoverSidebar({
             onChange={(e) => onSelectedDayId(e.target.value)}
             className="w-full border border-outline-variant rounded-xl px-4 py-3 text-xs font-semibold uppercase tracking-[0.08em] bg-surface-container-lowest"
           >
-            <option value="">Select day</option>
             {dayOptions.map((d) => (
               <option key={d.id} value={d.id}>
                 {d.label}
@@ -353,69 +398,97 @@ export function TripDiscoverSidebar({
             Selected for your itinerary
           </p>
 
-          {!tripDestinationId ? (
-            <p className="text-sm text-on-surface-variant">Trip has no destination.</p>
-          ) : destinationQuery.isLoading ? (
-            <p className="text-sm text-on-surface-variant">Loading destination places…</p>
-          ) : destinationQuery.isError ? (
-            <p className="text-sm text-error">Could not load place candidates.</p>
-          ) : recommendQuery.isError ? (
-            <p className="text-sm text-error">
-              {(recommendQuery.error as Error)?.message ?? 'Recommend service unavailable.'}
-            </p>
-          ) : recommendQuery.isFetching && !recommendQuery.data ? (
-            <p className="text-sm text-on-surface-variant">Ranking suggestions…</p>
-          ) : filteredRows.length === 0 ? (
+          {!hasCatalogAnchor ? (
             <p className="text-sm text-on-surface-variant">
-              {candidateIds.length === 0
-                ? `No candidates within ${DISCOVER_RADIUS_KM} km — try More options or widen your trip area.`
-                : 'No matches — adjust search or filters.'}
+              Add a trip destination or ensure the map has a valid anchor so we can load place candidates.
             </p>
           ) : (
-            <ul className="space-y-4">
-              {filteredRows.map((place) => (
-                <li
-                  key={place.id}
-                  className="flex gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3"
-                >
-                  <div className="w-20 h-20 shrink-0 rounded-lg bg-surface-container-high overflow-hidden border border-outline-variant/60">
-                    {place.thumbnailUrl ? (
-                      <img src={place.thumbnailUrl} alt="" className="size-full object-cover" />
-                    ) : (
-                      <div className="size-full flex items-center justify-center material-symbols-outlined text-on-surface-variant/50">
-                        image
+            <>
+              {!tripDestinationId ? (
+                <p className="text-[11px] text-on-surface-variant border border-outline-variant/60 rounded-lg px-3 py-2 bg-surface-container-low mb-3">
+                  No destination on this trip — showing top-rated places across the catalog. Set a destination in trip
+                  settings to narrow by region.
+                </p>
+              ) : (
+                <p className="text-[11px] text-on-surface-variant border border-outline-variant/60 rounded-lg px-3 py-2 bg-surface-container-low mb-3">
+                  Chỉ hiển thị địa điểm thuộc destination của chuyến đi này.
+                </p>
+              )}
+              {destinationQuery.isLoading ? (
+                <p className="text-sm text-on-surface-variant">Loading place candidates…</p>
+              ) : destinationQuery.isError ? (
+                <p className="text-sm text-error">Could not load place candidates.</p>
+              ) : recommendQuery.isError ? (
+                <p className="text-sm text-error">
+                  {(recommendQuery.error as Error)?.message ?? 'Recommend service unavailable.'}
+                </p>
+              ) : recommendQuery.isFetching && !recommendQuery.data ? (
+                <p className="text-sm text-on-surface-variant">Ranking suggestions…</p>
+              ) : filteredRows.length === 0 ? (
+                <p className="text-sm text-on-surface-variant">
+                  {candidateIds.length === 0
+                    ? `No candidates in this list — try More options, search, or widen filters.`
+                    : 'No matches — adjust search or filters.'}
+                </p>
+              ) : (
+                <ul className="space-y-4">
+                  {filteredRows.map((place) => (
+                    <li
+                      key={place.id}
+                      className="flex gap-3 rounded-xl border border-outline-variant bg-surface-container-lowest p-3"
+                    >
+                      <div className="w-20 h-20 shrink-0 rounded-lg bg-surface-container-high overflow-hidden border border-outline-variant/60">
+                        {place.thumbnailUrl ? (
+                          <img src={place.thumbnailUrl} alt="" className="size-full object-cover" />
+                        ) : (
+                          <div className="size-full flex items-center justify-center material-symbols-outlined text-on-surface-variant/50">
+                            image
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1 flex flex-col gap-2">
-                    <div>
-                      <p className="text-headline-sm font-bold text-primary uppercase tracking-[0.06em] leading-tight line-clamp-2">
-                        {place.name}
-                      </p>
-                      <p className="text-[11px] text-on-surface-variant mt-1">
-                        ★ {ratingLabel(place)} · {neighborhoodLabel(place)}
-                      </p>
-                    </div>
-                    <div className="flex flex-wrap gap-2 mt-auto">
-                      <Link
-                        to={`/places/${place.id}`}
-                        className="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-outline-variant text-[10px] font-bold uppercase tracking-[0.12em] text-primary hover:bg-surface-container-high transition-colors"
-                      >
-                        View details
-                      </Link>
-                      <button
-                        type="button"
-                        disabled={!targetDayId || suggestAddPending}
-                        onClick={() => onSuggestAdd(place.id)}
-                        className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-primary text-on-primary text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-primary/90 disabled:opacity-50 transition-colors"
-                      >
-                        + Add
-                      </button>
-                    </div>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      <div className="min-w-0 flex-1 flex flex-col gap-2">
+                        <div>
+                          <p className="text-headline-sm font-bold text-primary uppercase tracking-[0.06em] leading-tight line-clamp-2">
+                            {place.name}
+                          </p>
+                          <p className="text-[11px] text-on-surface-variant mt-1">
+                            ★ {ratingLabel(place)} · {neighborhoodLabel(place)}
+                          </p>
+                        </div>
+                        <div className="flex flex-wrap gap-2 mt-auto">
+                          <Link
+                            to={`/places/${place.id}`}
+                            onClick={() =>
+                              trackAction(place.id, BehaviorActionType.VIEW_DETAIL, {
+                                traceId: recommendTraceId,
+                                eventSource: 'discover',
+                              })
+                            }
+                            className="inline-flex items-center justify-center px-3 py-2 rounded-lg border border-outline-variant text-[10px] font-bold uppercase tracking-[0.12em] text-primary hover:bg-surface-container-high transition-colors"
+                          >
+                            View details
+                          </Link>
+                          <button
+                            type="button"
+                            disabled={!targetDayId || suggestAddPending}
+                            onClick={() => {
+                              trackAction(place.id, BehaviorActionType.ADD_TO_TRIP, {
+                                traceId: recommendTraceId,
+                                eventSource: 'discover',
+                              })
+                              onSuggestAdd(place.id)
+                            }}
+                            className="inline-flex items-center justify-center px-3 py-2 rounded-lg bg-primary text-on-primary text-[10px] font-bold uppercase tracking-[0.12em] hover:bg-primary/90 disabled:opacity-50 transition-colors"
+                          >
+                            + Add
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
           )}
         </div>
 
@@ -434,7 +507,8 @@ export function TripDiscoverSidebar({
           {destinationQuery.isFetching || recommendQuery.isFetching ? 'Loading…' : 'More options'}
         </button>
         <p className="text-[10px] text-center text-on-surface-variant -mt-3 uppercase tracking-[0.12em]">
-          Adds next {BATCH_SIZE} ranked places (from this destination)
+          Adds next {BATCH_SIZE} ranked places
+          {tripDestinationId ? ' (this destination)' : ' (catalog-wide)'}
         </p>
       </div>
     </>

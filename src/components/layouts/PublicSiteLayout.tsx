@@ -61,6 +61,13 @@ export function PublicSiteLayout({ children, showConcierge = false }: PublicSite
                   MyPlace
                 </Link>
                 <Link
+                  to="/account/favourite-places"
+                  onClick={() => setMenuOpen(false)}
+                  className="block px-4 py-3 text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors"
+                >
+                  Favourite Places
+                </Link>
+                <Link
                     to="/account/profile"
                     onClick={() => setMenuOpen(false)}
                     className="block px-4 py-3 text-[11px] font-bold tracking-[0.2em] uppercase text-on-surface-variant hover:text-primary hover:bg-surface-container-low transition-colors"

@@ -1,11 +1,15 @@
 import type { PlaceDetail, PlaceListItem } from '@/features/places/types/places.types'
 import { Link, useNavigate } from 'react-router-dom'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { placesApi } from '@/features/places/api/places.api'
 import { useAuthStore } from '@/features/auth/store/auth.store'
 import { Avatar } from '@/components/ui/Avatar'
 import { AddPlaceToTripPopover } from '@/features/trips/components/AddPlaceToTripPopover'
+import { PlaceFavouriteButton } from '@/features/places/components/PlaceFavouriteButton'
+import { SharePlaceButton } from '@/features/places/components/SharePlaceButton'
+import { useTrackBehavior } from '@/features/tracking/hooks/useTrackBehavior'
+import { BehaviorActionType } from '@/features/tracking/types/tracking.types'
 
 interface Props {
   place: PlaceDetail
@@ -17,6 +21,21 @@ export function PlaceDetailContent({ place, similarPlaces = [] }: Props) {
   const queryClient = useQueryClient()
   const currentUser = useAuthStore((s) => s.user)
   const isAuthenticated = useAuthStore((s) => s.isAuthenticated)
+  const { trackAction } = useTrackBehavior('detail_page')
+  const viewLoggedRef = useRef(false)
+
+  useEffect(() => {
+    if (viewLoggedRef.current) return
+    viewLoggedRef.current = true
+    trackAction(place.id, BehaviorActionType.VIEW_DETAIL)
+  }, [place.id, trackAction])
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      trackAction(place.id, BehaviorActionType.DWELL_DETAIL, { dwellMs: 30_000 })
+    }, 30_000)
+    return () => window.clearTimeout(timer)
+  }, [place.id, trackAction])
   const [draftRating, setDraftRating] = useState(0)
   const [draftComment, setDraftComment] = useState('')
   const [openMenuReviewId, setOpenMenuReviewId] = useState<string | null>(null)
@@ -46,6 +65,11 @@ export function PlaceDetailContent({ place, similarPlaces = [] }: Props) {
       })
     },
     onSuccess: async () => {
+      trackAction(
+        place.id,
+        draftRating >= 4 ? BehaviorActionType.REVIEW_HIGH : BehaviorActionType.REVIEW_LOW,
+        { ratingValue: draftRating },
+      )
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['places', 'reviews', place.id] }),
         queryClient.invalidateQueries({ queryKey: ['places', 'detail', place.id] }),
@@ -81,6 +105,11 @@ export function PlaceDetailContent({ place, similarPlaces = [] }: Props) {
       })
     },
     onSuccess: async () => {
+      trackAction(
+        place.id,
+        editRating >= 4 ? BehaviorActionType.REVIEW_HIGH : BehaviorActionType.REVIEW_LOW,
+        { ratingValue: editRating },
+      )
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['places', 'reviews', place.id] }),
         queryClient.invalidateQueries({ queryKey: ['places', 'detail', place.id] }),
@@ -160,15 +189,12 @@ export function PlaceDetailContent({ place, similarPlaces = [] }: Props) {
           <div className="flex flex-wrap items-center gap-4 pb-stack-sm border-b border-outline-variant">
             <AddPlaceToTripPopover
               placeId={place.id}
+              placeDestinationId={place.destination?.id ?? null}
               triggerLabel="ADD TO TRIP"
               className="bg-primary text-on-primary px-8 py-4 rounded-lg font-label-caps"
             />
-            <button className="border border-primary text-primary px-6 py-4 rounded-lg font-label-caps flex items-center gap-2">
-              <span className="material-symbols-outlined">favorite</span>FAVORITE
-            </button>
-            <button className="border border-primary text-primary px-6 py-4 rounded-lg font-label-caps flex items-center gap-2">
-              <span className="material-symbols-outlined">share</span>SHARE
-            </button>
+            <PlaceFavouriteButton placeId={place.id} variant="detail" />
+            <SharePlaceButton placeId={place.id} placeName={place.name} />
           </div>
 
           <div className="flex flex-col gap-stack-sm">
@@ -511,6 +537,7 @@ export function PlaceDetailContent({ place, similarPlaces = [] }: Props) {
                       </button>
                       <AddPlaceToTripPopover
                         placeId={item.id}
+                        placeDestinationId={item.destination?.id ?? null}
                         className="w-full py-2 bg-primary text-on-primary font-label-caps text-[10px] tracking-widest uppercase hover:bg-primary-strong transition-colors rounded-xl"
                       />
                     </div>

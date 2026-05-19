@@ -1,7 +1,10 @@
-import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import type { PaginatedPlaces } from '@/features/places/types/places.types'
 import { AddPlaceToTripPopover } from '@/features/trips/components/AddPlaceToTripPopover'
+import { PlaceFavouriteButton } from '@/features/places/components/PlaceFavouriteButton'
+import { useFavouritePlaceIds } from '@/features/places/hooks/useFavouritePlace'
+import { useTrackBehavior } from '@/features/tracking/hooks/useTrackBehavior'
+import { BehaviorActionType } from '@/features/tracking/types/tracking.types'
 
 interface Props {
   data?: PaginatedPlaces
@@ -15,10 +18,12 @@ const PLACE_IMAGE_FALLBACK =
 
 export function PlaceSearchResults({ data, loading, onPrevPage, onNextPage }: Props) {
   const navigate = useNavigate()
-  const [favourites, setFavourites] = useState<Record<string, boolean>>({})
+  const { trackAction } = useTrackBehavior('search')
+  useFavouritePlaceIds()
 
-  function toggleFavourite(placeId: string) {
-    setFavourites((prev) => ({ ...prev, [placeId]: !prev[placeId] }))
+  const goToPlace = (placeId: string) => {
+    trackAction(placeId, BehaviorActionType.VIEW_DETAIL, { eventSource: 'search' })
+    navigate(`/places/${placeId}`)
   }
 
   if (loading) {
@@ -70,11 +75,11 @@ export function PlaceSearchResults({ data, loading, onPrevPage, onNextPage }: Pr
             key={place.id}
             role="button"
             tabIndex={0}
-            onClick={() => navigate(`/places/${place.id}`)}
+            onClick={() => goToPlace(place.id)}
             onKeyDown={(e) => {
               if (e.key === 'Enter' || e.key === ' ') {
                 e.preventDefault()
-                navigate(`/places/${place.id}`)
+                goToPlace(place.id)
               }
             }}
             className="group relative bg-surface-container-lowest border border-outline-variant overflow-hidden hover:border-primary transition-all duration-300 rounded-2xl cursor-pointer"
@@ -100,22 +105,7 @@ export function PlaceSearchResults({ data, loading, onPrevPage, onNextPage }: Pr
                 </div>
               )}
 
-              <button
-                type="button"
-                aria-label="Toggle favourite"
-                onClick={(e) => {
-                  e.stopPropagation()
-                  toggleFavourite(place.id)
-                }}
-                className="absolute top-3 right-3 h-8 w-8 rounded-full bg-on-media/90 backdrop-blur flex items-center justify-center hover:bg-on-media transition-colors"
-              >
-                <span
-                  className="material-symbols-outlined text-[18px] text-primary"
-                  style={{ fontVariationSettings: favourites[place.id] ? "'FILL' 1" : "'FILL' 0" }}
-                >
-                  favorite
-                </span>
-              </button>
+              <PlaceFavouriteButton placeId={place.id} variant="card" />
 
               {place.categoryName && (
                 <span className="absolute bottom-3 left-3 bg-scrim/80 text-on-media font-label-caps text-[10px] tracking-wider px-2 py-1 uppercase rounded">
@@ -153,7 +143,7 @@ export function PlaceSearchResults({ data, loading, onPrevPage, onNextPage }: Pr
                         type="button"
                         onClick={(e) => {
                           e.stopPropagation()
-                          navigate(`/places/${place.id}`)
+                          goToPlace(place.id)
                         }}
                         className="py-2 border border-outline-variant hover:border-primary text-primary font-label-caps text-[10px] tracking-widest uppercase transition-colors rounded-xl whitespace-nowrap text-center"
                       >
@@ -161,6 +151,7 @@ export function PlaceSearchResults({ data, loading, onPrevPage, onNextPage }: Pr
                       </button>
                       <AddPlaceToTripPopover
                         placeId={place.id}
+                        placeDestinationId={place.destination?.id ?? null}
                         className="w-full py-2 bg-primary text-on-primary font-label-caps text-[10px] tracking-widest uppercase hover:bg-primary-strong transition-colors rounded-xl whitespace-nowrap"
                       />
                     </div>
